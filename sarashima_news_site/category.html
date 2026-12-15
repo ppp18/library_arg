@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ジャンル別記事｜全国ニュース</title>
+<link rel="stylesheet" href="modern.css">
+
+<style>
+.category-page-heading {
+  margin: 28px 0 20px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid #ddd;
+}
+
+.category-page-heading h1 {
+  margin: 0 0 5px;
+  font-size: 25px;
+}
+
+.category-page-heading p {
+  margin: 0;
+  color: #777;
+  font-size: 13px;
+}
+
+.category-article-list {
+  margin: 25px 0 40px;
+}
+
+.category-article-item {
+  padding: 19px 5px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.category-article-item:first-child {
+  border-top: 1px solid #e5e5e5;
+}
+
+.category-article-item h2 {
+  margin: 6px 0 8px;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.category-article-item h2 a {
+  color: #222;
+  text-decoration: none;
+}
+
+.category-article-item h2 a:hover {
+  color: #4775a8;
+  text-decoration: underline;
+}
+
+.category-article-item p {
+  margin: 0 0 9px;
+  color: #666;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.category-article-meta {
+  color: #929292;
+  font-size: 11px;
+}
+
+.category-article-label {
+  color: #4775a8;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.category-not-found {
+  padding: 60px 15px;
+  text-align: center;
+}
+
+.category-not-found p {
+  color: #777;
+  font-size: 13px;
+}
+
+@media (max-width: 680px) {
+  .category-page-heading h1 {
+    font-size: 22px;
+  }
+
+  .category-article-item h2 {
+    font-size: 16px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="modern-header">
+  <div class="header-inner">
+    <a class="brand" href="national.html">
+      <span class="brand-mark">NN</span>
+      <span class="brand-name">
+        <span class="brand-ja">全国ニュース</span>
+        <span class="brand-en">National News</span>
+      </span>
+    </a>
+
+    <div class="header-tools">
+      <a href="national.html">トップページ</a>
+      <a href="mypage.html">マイページ</a>
+    </div>
+  </div>
+</header>
+
+<nav class="modern-nav">
+  <div class="nav-inner">
+    <a href="national.html">総合</a>
+    <a href="category.html?genre=society">社会</a>
+    <a href="category.html?genre=culture">文化</a>
+    <a href="category.html?genre=life">くらし</a>
+    <a href="category.html?genre=technology">テクノロジー</a>
+    <a href="category.html?genre=entertainment">エンタメ</a>
+  </div>
+</nav>
+
+<main class="modern-container">
+
+  <div class="edition">
+    ジャンル別ニュース
+    <span>2022年12月</span>
+  </div>
+
+  <div class="category-page-heading">
+    <h1 id="categoryTitle">記事一覧</h1>
+    <p id="categoryDescription">ジャンル別のニュースをお届けします。</p>
+  </div>
+
+  <div class="category-article-list" id="categoryArticles"></div>
+
+  <div class="back-to-top">
+    <a href="article.html">すべての記事一覧へ戻る ↑</a>
+  </div>
+
+</main>
+
+<footer class="modern-footer" id="about">
+  <div class="footer-inner">
+    <a href="national.html">
+      全国ニュース <span class="footer-en">National News</span>
+    </a>
+    <span>
+      全国版　|　地域ニュースは<a href="index.html">こちら</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+const categories = {
+
+  society: {
+    name: "社会",
+    description: "社会の動きや国内外の出来事をお伝えします。",
+    articles: [
+      {
+        id: "society1",
+        title: "日本代表、強豪を破り決勝トーナメント進出",
+        lead: "サッカーのワールドカップで日本代表が強豪国を相手に勝利。国内各地で歓喜の声が広がり、試合後も大きな話題となっている。",
+        date: "2022年12月2日"
+      },
+      {
+        id: "society2",
+        title: "年末に向け防犯対策の徹底呼びかけ",
+        lead: "帰省や旅行などで自宅を長期間留守にする機会が増える年末年始を前に、警察が戸締まりや防犯設備の確認を呼びかけている。",
+        date: "2022年12月8日"
+      },
+      {
+        id: "society3",
+        title: "今年の漢字は「戦」　国内外の出来事を反映",
+        lead: "一年の世相を表す「今年の漢字」に「戦」が選ばれた。国際情勢やスポーツの大会など、さまざまな出来事が選出の背景にある。",
+        date: "2022年12月12日"
+      },
+      {
+        id: "society4",
+        title: "来年度予算案を閣議決定　歳出は過去最大に",
+        lead: "政府が来年度予算案を閣議決定した。社会保障費や防衛関係費などが増加し、財政運営のあり方が引き続き課題となる。",
+        date: "2022年12月23日"
+      },
+      {
+        id: "society5",
+        title: "年末年始の交通機関、混雑への備え進む",
+        lead: "帰省や旅行による移動が本格化する年末年始を前に、鉄道や空港では混雑への対応が進められている。利用者には事前の情報確認を呼びかける。",
+        date: "2022年12月27日"
+      }
+    ]
+  },
+
+
+  culture: {
+    name: "文化",
+    description: "美術、文学、歴史、地域の文化などに関するニュースをお届けします。",
+    articles: [
+      {
+        id: "culture1",
+        title: "国立博物館の開館150年　記念事業が続く",
+        lead: "開館150年を迎えた国立博物館で、節目を記念した展示や関連イベントが開催されている。収蔵品を通じて日本の文化財の歩みを振り返る。",
+        date: "2022年12月3日"
+      },
+      {
+        id: "culture2",
+        title: "地域に残る古写真をデジタル保存　市民の協力広がる",
+        lead: "古い町並みや暮らしの様子を写した写真を集め、デジタル化する取り組みが各地で進んでいる。住民から寄せられた資料が地域の歴史を伝える手がかりとなっている。",
+        date: "2022年12月7日"
+      },
+      {
+        id: "culture3",
+        title: "年末恒例の展覧会、各地の美術館で開催",
+        lead: "一年を締めくくる企画展が各地の美術館で始まっている。国内外の作家による作品を紹介し、幅広い世代の来場を見込む。",
+        date: "2022年12月14日"
+      },
+      {
+        id: "culture4",
+        title: "書店員が選ぶ今年の一冊　読書の魅力を発信",
+        lead: "全国の書店員が推薦する本を紹介する企画が注目を集めている。出版業界では、読者と作品をつなぐ書店独自の取り組みが続いている。",
+        date: "2022年12月19日"
+      },
+      {
+        id: "culture5",
+        title: "各地で伝統行事の準備進む　新年を迎える地域の風景",
+        lead: "正月を前に、神社や地域団体では伝統行事の準備が進んでいる。担い手の高齢化が課題となるなか、若い世代が参加する動きも見られる。",
+        date: "2022年12月26日"
+      }
+    ]
+  },
+
+
+  life: {
+    name: "くらし",
+    description: "日々の生活や消費、旅行、食など身近な話題をお伝えします。",
+    articles: [
+      {
+        id: "life1",
+        title: "全国旅行支援、年明け以降も継続へ",
+        lead: "観光需要の回復を目的とした全国旅行支援について、政府が年明け以降の継続方針を示した。利用条件や割引内容は変更される見通し。",
+        date: "2022年12月1日"
+      },
+      {
+        id: "life2",
+        title: "冬の寒波に備え　水道管の凍結や大雪に注意",
+        lead: "各地で気温の低下が予想されるなか、自治体や気象関係者が冬の備えを呼びかけている。水道管の凍結や交通への影響にも注意が必要だ。",
+        date: "2022年12月6日"
+      },
+      {
+        id: "life3",
+        title: "食品の値上げ続く　年末の買い物にも影響",
+        lead: "原材料費や物流費の上昇を背景に、食品の価格改定が続いている。年末年始の買い物を控え、家計への負担を気にする声も聞かれる。",
+        date: "2022年12月13日"
+      },
+      {
+        id: "life4",
+        title: "東日本で大雨　各地に警報、夜にかけて警戒続く",
+        lead: "低気圧や前線の影響で、12月22日の夕方から夜にかけて東日本の広い範囲で雨が強まり、警報が発表された地域もあった。気象当局は、河川の増水や低い土地の浸水などに警戒を呼びかけた。",
+        date: "2022年12月22日"
+      },
+      {
+        id: "life5",
+        title: "大雨から一夜明け、東日本は広く晴れ間",
+        lead: "前日に大雨となった東日本では、23日朝には雨がやみ、広い範囲で晴れ間が広がった。一部では地面のぬかるみや河川の水位上昇が残り、引き続き周囲の状況に注意が必要となっている。",
+        date: "2022年12月23日"
+      }
+    ]
+  },
+
+
+  technology: {
+    name: "テクノロジー",
+    description: "科学技術やデジタル社会、新しい技術の動向をお伝えします。",
+    articles: [
+      {
+        id: "technology1",
+        title: "文章を生み出す対話型AI、公開後に関心高まる",
+        lead: "質問に応じて文章を生成する対話型AIが公開され、国内でも関心が高まっている。教育や仕事への活用が期待される一方、回答の正確性や情報の扱いには注意が必要だ。",
+        date: "2022年12月5日"
+      },
+      {
+        id: "technology2",
+        title: "SNSの認証制度に変更　利用者への影響は",
+        lead: "大手SNSがアカウント認証の仕組みを見直し、利用条件や表示方法に変更が生じている。本人確認と情報の信頼性をめぐり、利用者の間でも議論が広がる。",
+        date: "2022年12月9日"
+      },
+      {
+        id: "technology3",
+        title: "行政手続きのオンライン化　利用しやすさに課題",
+        lead: "行政サービスのデジタル化が進む一方、手続きの方法が分かりにくいとの声もある。幅広い世代が利用できる仕組みづくりが求められている。",
+        date: "2022年12月15日"
+      },
+      {
+        id: "technology4",
+        title: "スマートフォンの個人情報管理　設定の見直しを",
+        lead: "アプリによる位置情報や閲覧履歴の取得をめぐり、利用者自身による設定確認の重要性が高まっている。専門家は、不要なアクセス権限を見直すよう呼びかける。",
+        date: "2022年12月21日"
+      },
+      {
+        id: "technology5",
+        title: "通信障害への備え　複数の連絡手段を確保",
+        lead: "災害時や大規模な通信障害に備え、自治体や企業で連絡手段を見直す動きが広がっている。通信サービスが利用できない場合を想定した準備が課題となる。",
+        date: "2022年12月27日"
+      }
+    ]
+  },
+
+
+  entertainment: {
+    name: "エンタメ",
+    description: "映画、音楽、映像作品などエンターテインメントに関するニュースをお届けします。",
+    articles: [
+      {
+        id: "entertainment1",
+        title: "話題のアニメ映画が公開　週末の観客動員に注目",
+        lead: "人気作品の劇場版が公開され、公開初週から多くの観客が映画館を訪れている。原作ファンだけでなく、新たな観客層の反応にも関心が集まる。",
+        date: "2022年12月3日"
+      },
+      {
+        id: "entertainment2",
+        title: "音楽配信サービス、年間ランキングを発表",
+        lead: "主要な音楽配信サービスが年間の再生ランキングを発表した。国内外の楽曲が並び、SNSや動画投稿を通じて広がった作品も上位に入っている。",
+        date: "2022年12月8日"
+      },
+      {
+        id: "entertainment3",
+        title: "動画配信各社、年末年始の新作ラインアップを公開",
+        lead: "動画配信サービス各社が年末年始に配信する映画やドラマ、アニメ作品を発表した。自宅で過ごす時間が増える時期に向け、幅広いジャンルの作品がそろう。",
+        date: "2022年12月16日"
+      },
+      {
+        id: "entertainment4",
+        title: "今年の音楽シーンを振り返る　大型番組の出演者発表",
+        lead: "年末恒例の音楽番組に出演する歌手やグループが発表された。一年を代表する楽曲や初出場のアーティストにも注目が集まっている。",
+        date: "2022年12月20日"
+      },
+      {
+        id: "entertainment5",
+        title: "年末特番の放送相次ぐ　テレビ番組の楽しみ方に変化",
+        lead: "年末に向けて特別番組の放送が相次いでいる。テレビ放送に加え、見逃し配信や同時配信を利用する視聴者も増えている。",
+        date: "2022年12月29日"
+      }
+    ]
+  }
+
+};
+
+
+// URLからジャンルを取得
+const params = new URLSearchParams(window.location.search);
+const genre = params.get("genre");
+const category = categories[genre];
+
+
+// ナビゲーションの選択状態を設定
+const genreLinks = {
+  society: "社会",
+  culture: "文化",
+  life: "くらし",
+  technology: "テクノロジー",
+  entertainment: "エンタメ"
+};
+
+const activeGenre = genreLinks[genre];
+const navLinks = document.querySelectorAll(".nav-inner a");
+
+navLinks.forEach(function(link) {
+  if (activeGenre && link.textContent.trim() === activeGenre) {
+    link.classList.add("active");
+  }
+});
+
+
+// ジャンルに応じた記事一覧を表示
+if (category) {
+
+  document.title = category.name + "｜全国ニュース";
+
+  document.getElementById("categoryTitle").textContent =
+    category.name;
+
+  document.getElementById("categoryDescription").textContent =
+    category.description;
+
+  const list = document.getElementById("categoryArticles");
+
+  category.articles.forEach(function(article) {
+
+    const item = document.createElement("article");
+    item.className = "category-article-item";
+
+    const label = document.createElement("div");
+    label.className = "category-article-label";
+    label.textContent = category.name;
+
+    const heading = document.createElement("h2");
+
+    const link = document.createElement("a");
+    link.href = "article_detail.html?id=" + encodeURIComponent(article.id);
+    link.textContent = article.title;
+
+    heading.appendChild(link);
+
+    const lead = document.createElement("p");
+    lead.textContent = article.lead;
+
+    const meta = document.createElement("div");
+    meta.className = "category-article-meta";
+    meta.textContent = article.date;
+
+    item.appendChild(label);
+    item.appendChild(heading);
+    item.appendChild(lead);
+    item.appendChild(meta);
+
+    list.appendChild(item);
+
+  });
+
+} else {
+
+  document.title = "ページが見つかりません｜全国ニュース";
+
+  document.getElementById("categoryTitle").textContent =
+    "ページが見つかりません";
+
+  document.getElementById("categoryDescription").textContent =
+    "指定されたジャンルは存在しないか、公開を終了しています。";
+
+  const notFound = document.createElement("div");
+  notFound.className = "category-not-found";
+
+  const message = document.createElement("p");
+  message.textContent = "お探しのページは見つかりませんでした。";
+
+  notFound.appendChild(message);
+
+  document.getElementById("categoryArticles").appendChild(notFound);
+}
+</script>
+
+</body>
+</html>

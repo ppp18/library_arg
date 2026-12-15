@@ -1,0 +1,498 @@
+/* 2022年頃の全国ニュースサイトを想定した共通スタイル */
+* { box-sizing: border-box; }
+:root { --ink: #1c2430; --muted: #6d7682; --line: #e2e6eb; --blue: #1756a9; --pale: #f4f6f8; }
+body { margin: 0; color: var(--ink); background: #fff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 15px; line-height: 1.8; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--blue); }
+.modern-header { border-bottom: 1px solid var(--line); }
+.header-inner, .nav-inner, .modern-container, .footer-inner { width: 1080px; max-width: calc(100% - 40px); margin: 0 auto; }
+.header-inner { height: 76px; display: flex; align-items: center; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 11px; font-size: 23px; font-weight: 800; letter-spacing: -.7px; }
+.brand-mark { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; color: white; background: #153b70; border-radius: 5px; font-size: 13px; letter-spacing: 0; }
+.header-tools { display: flex; gap: 22px; color: #657080; font-size: 12px; }
+.modern-nav { border-bottom: 1px solid var(--line); }
+.nav-inner { display: flex; gap: 30px; height: 44px; align-items: center; }
+.nav-inner a { height: 44px; display: flex; align-items: center; color: #596473; font-size: 13px; }
+.nav-inner a.active { color: var(--blue); border-bottom: 2px solid var(--blue); font-weight: 700; }
+.modern-container { padding-top: 27px; padding-bottom: 64px; }
+.edition { color: #697484; font-size: 12px; margin-bottom: 16px; display: flex; gap: 14px; align-items: center; }
+.edition span { color: #8b929b; }
+.lead-story { display: grid; grid-template-columns: 1.05fr .95fr; gap: 36px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+.eyebrow, .card-label { color: var(--blue); font-size: 12px; font-weight: 700; }
+.lead-copy h1 { margin: 8px 0 12px; font-size: 30px; line-height: 1.5; letter-spacing: -.7px; }
+.lead-copy p { color: #515b69; margin: 0 0 17px; font-size: 14px; }
+.story-meta { color: #858d98; font-size: 11px; }
+.lead-placeholder { min-height: 250px; background: #dbe2e6; position: relative; overflow: hidden; }
+.placeholder-sky { position: absolute; inset: 0 0 42% 0; background: #c7d5dd; }
+.placeholder-building { position: absolute; left: 10%; right: 8%; bottom: 0; height: 62%; background: #aab7bd; clip-path: polygon(0 25%, 18% 25%, 18% 0, 44% 0, 44% 32%, 68% 32%, 68% 12%, 100% 12%, 100% 100%, 0 100%); }
+.placeholder-caption { position: absolute; bottom: 12px; left: 14px; color: #fff; text-shadow: 0 1px 3px #444; font-size: 12px; }
+.news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding-top: 24px; }
+.news-card { border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+.news-card h2 { font-size: 17px; line-height: 1.55; margin: 7px 0; }
+.news-card p { color: #626c78; font-size: 13px; margin: 0 0 12px; }
+.more-row { text-align: right; padding-top: 22px; font-size: 13px; color: var(--blue); }
+.modern-footer { border-top: 1px solid var(--line); background: #f8f9fa; color: #6f7781; font-size: 12px; }
+.footer-inner { padding-top: 24px; padding-bottom: 26px; display: flex; gap: 22px; flex-wrap: wrap; align-items: center; }
+.footer-inner > a { font-weight: 700; color: #354050; }
+.footer-inner p { flex-basis: 100%; margin: 0; font-size: 10px; color: #969da5; }
+.breadcrumb { color: #8a929d; font-size: 11px; margin-bottom: 24px; }
+.breadcrumb a { color: #637184; }
+.article-layout { display: grid; grid-template-columns: minmax(0, 720px) 260px; gap: 48px; align-items: start; }
+.modern-article h1 { font-size: 32px; line-height: 1.5; letter-spacing: -.7px; margin: 8px 0 13px; }
+.dek { font-size: 16px; color: #5b6571; line-height: 1.8; margin: 0 0 15px; }
+.hero-placeholder { margin: 24px 0; height: 260px; background: #d9e1e5; position: relative; overflow: hidden; }
+.hero-shape { position: absolute; bottom: 0; left: 8%; width: 80%; height: 72%; background: #aab8be; clip-path: polygon(0 25%, 20% 25%, 20% 0, 50% 0, 50% 20%, 72% 20%, 72% 8%, 100% 8%, 100% 100%, 0 100%); }
+.hero-placeholder span { position: absolute; bottom: 10px; left: 12px; color: white; text-shadow: 0 1px 3px #555; font-size: 11px; }
+.modern-article > p:not(.dek) { margin: 0 0 17px; font-size: 15px; }
+.article-sidebar { padding-top: 68px; }
+.aside-box { border-top: 2px solid #253b57; padding: 12px 0 17px; margin-bottom: 22px; }
+.aside-box h2 { font-size: 14px; margin: 0 0 10px; }
+.aside-box a { display: block; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 12px; line-height: 1.6; }
+.comments { margin-top: 42px; border-top: 2px solid #28394d; }
+.comments-heading { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--line); }
+.comments-heading h2 { font-size: 20px; margin: 13px 0; }
+.comments-heading h2 span { color: #7c8590; font-size: 12px; font-weight: 400; }
+.sort { color: #78818b; font-size: 11px; }
+.comment { padding: 17px 0 15px; border-bottom: 1px solid var(--line); }
+.comment-top { display: flex; gap: 12px; align-items: baseline; font-size: 11px; color: #89919a; }
+.user-link { color: #1a4f8b; font-weight: 700; font-size: 13px; }
+.comment p { margin: 9px 0 8px; font-size: 14px; line-height: 1.8; }
+.comment-actions { display: flex; gap: 16px; color: #8a929b; font-size: 10px; }
+.comment-actions a { color: #5e6e81; }
+.comment-note { margin-top: 15px; padding: 11px 13px; background: #f5f7f9; color: #7d8691; font-size: 11px; }
+.profile-layout { min-height: 500px; }
+.profile-card { display: grid; grid-template-columns: 86px 1fr; gap: 25px; max-width: 700px; padding: 28px; border: 1px solid var(--line); border-radius: 8px; }
+.avatar { width: 72px; height: 72px; border-radius: 50%; background: #e7ebef; color: #647384; display: flex; justify-content: center; align-items: center; font-size: 31px; font-weight: 600; }
+.profile-card h1 { font-size: 25px; margin: 0; }
+.profile-muted, .profile-note { color: #7d8691; font-size: 12px; }
+.profile-card dl { display: grid; grid-template-columns: 110px 1fr; margin: 20px 0 0; font-size: 13px; }
+.profile-card dt, .profile-card dd { margin: 0; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.profile-card dt { color: #7a8490; }
+.profile-card dd a { color: var(--blue); text-decoration: underline; overflow-wrap: anywhere; }
+.back-link { margin-top: 24px; font-size: 12px; color: var(--blue); }
+.mail-body { background: #f2f4f7; }
+.mail-header { height: 64px; background: #fff; border-bottom: 1px solid var(--line); padding: 0 max(calc((100% - 1160px) / 2), 20px); display: flex; align-items: center; justify-content: space-between; color: #6e7885; font-size: 12px; }
+.mail-header a { display: flex; align-items: center; gap: 10px; color: #26374c; font-size: 19px; font-weight: 700; }
+.mail-logo { width: 30px; height: 30px; border-radius: 6px; display: inline-flex; justify-content: center; align-items: center; color: #fff; background: #23528b; }
+.mail-shell { max-width: 1160px; margin: 25px auto; display: grid; grid-template-columns: 240px 1fr; min-height: 640px; background: white; border: 1px solid #e1e5ea; border-radius: 8px; overflow: hidden; }
+.mail-sidebar { background: #f8f9fb; border-right: 1px solid var(--line); padding: 18px 12px; display: flex; flex-direction: column; gap: 5px; }
+.mail-account { padding: 4px 8px 15px; color: #7b8490; font-size: 10px; overflow-wrap: anywhere; }
+.compose { border: 1px solid #d7dfe8; background: white; border-radius: 5px; padding: 9px 12px; margin-bottom: 12px; font-size: 12px; color: #344b65; }
+.mail-sidebar > a { padding: 8px 10px; border-radius: 4px; color: #5c6674; font-size: 12px; }
+.mail-sidebar > a.selected { background: #e5edf7; color: #214f86; font-weight: 700; }
+.mail-sidebar b { float: right; }
+.mail-main { min-width: 0; }
+.mail-toolbar { height: 56px; padding: 0 22px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); font-size: 13px; font-weight: 700; }
+.mail-toolbar span + span { color: #929aa4; font-size: 11px; font-weight: 400; }
+.mail-list { border-bottom: 1px solid var(--line); }
+.mail-row { display: flex; gap: 12px; align-items: center; padding: 13px 22px; border-bottom: 1px solid #eef0f3; }
+.mail-row:last-child { border-bottom: 0; }
+.mail-row:hover { background: #f8fafc; }
+.sender { width: 32px; height: 32px; flex: 0 0 32px; display: flex; justify-content: center; align-items: center; background: #dce5ee; color: #435b74; border-radius: 50%; font-size: 12px; }
+.mail-subject { min-width: 0; display: flex; flex-direction: column; flex: 1; line-height: 1.5; }
+.mail-subject strong { font-size: 12px; font-weight: 600; }
+.mail-subject small { color: #838c97; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mail-row time { color: #8c949e; font-size: 10px; }
+.mail-row.unread .sender { background: #d7e7f9; color: #164c87; }
+.mail-message { padding: 22px; border-bottom: 1px solid var(--line); scroll-margin-top: 20px; }
+.message-head { border-bottom: 1px solid #edf0f3; padding-bottom: 12px; margin-bottom: 14px; }
+.message-head h1 { font-size: 16px; margin: 0 0 8px; }
+.message-head p { margin: 2px 0; color: #838c96; font-size: 10px; }
+.mail-message > p { font-size: 13px; }
+.mail-disclaimer { padding: 12px 22px; font-size: 10px; color: #9aa1aa; }
+@media (max-width: 760px) {
+  .header-inner, .nav-inner, .modern-container, .footer-inner { max-width: calc(100% - 28px); }
+  .header-inner { height: 64px; }
+  .brand { font-size: 19px; }
+  .header-tools { gap: 10px; font-size: 10px; }
+  .nav-inner { gap: 18px; overflow-x: auto; }
+  .lead-story, .article-layout { grid-template-columns: 1fr; gap: 22px; }
+  .lead-copy h1, .modern-article h1 { font-size: 25px; }
+  .lead-placeholder { min-height: 190px; }
+  .news-grid { grid-template-columns: 1fr; gap: 12px; }
+  .article-sidebar { padding-top: 0; }
+  .hero-placeholder { height: 190px; }
+  .profile-card { grid-template-columns: 1fr; padding: 18px; }
+  .profile-card dl { grid-template-columns: 85px 1fr; }
+  .mail-shell { margin: 10px; grid-template-columns: 1fr; }
+  .mail-sidebar { border-right: 0; border-bottom: 1px solid var(--line); }
+  .mail-sidebar > a:not(.selected) { display: none; }
+  .mail-account { padding-bottom: 5px; }
+  .mail-row { padding: 11px 12px; }
+  .mail-message { padding: 16px 12px; }
+}
+
+/* 地域ニュースのブランド表記 */
+
+.brand-name {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.brand-ja {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.brand-en {
+  margin-top: 2px;
+  font-size: 10px;
+  font-weight: normal;
+  letter-spacing: 1.2px;
+  opacity: 0.7;
+}
+
+.footer-en {
+  margin-left: 5px;
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+/* ナビゲーション：6項目対応 */
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+.modern-nav a {
+  white-space: nowrap;
+}
+
+/* ブランド表記 */
+
+.brand-name {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.brand-ja {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.brand-en {
+  margin-top: 2px;
+  font-size: 10px;
+  font-weight: normal;
+  letter-spacing: 1.2px;
+  opacity: 0.7;
+}
+
+.footer-en {
+  margin-left: 5px;
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+@media (max-width: 680px) {
+  .nav-inner {
+    flex-wrap: wrap;
+  }
+}
+
+/* 記事一覧・記事本文 */
+
+.article-index {
+  margin: 20px 0 30px;
+  padding: 18px 22px;
+  background: #f5f6f8;
+  border: 1px solid #e0e3e8;
+  border-radius: 4px;
+}
+
+.article-index-title {
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.article-index ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.article-index li {
+  margin: 7px 0;
+}
+
+.full-article {
+  max-width: 760px;
+  margin: 0 auto 42px;
+  padding: 28px 0 36px;
+  border-bottom: 1px solid #e1e4e8;
+  scroll-margin-top: 20px;
+}
+
+.full-article .eyebrow {
+  margin-bottom: 9px;
+  color: #4775a8;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.full-article h1 {
+  margin: 0 0 12px;
+  font-size: 28px;
+  line-height: 1.55;
+}
+
+.article-lead {
+  margin: 0 0 16px;
+  color: #555;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.8;
+}
+
+.full-article .story-meta {
+  padding-bottom: 13px;
+  color: #858b93;
+  font-size: 12px;
+  border-bottom: 1px solid #e1e4e8;
+}
+
+.article-divider {
+  height: 3px;
+  margin: 20px 0;
+  background: #e8edf3;
+}
+
+.full-article > p:not(.article-lead) {
+  margin: 0 0 19px;
+  color: #333;
+  font-size: 15px;
+  line-height: 2.05;
+}
+
+.article-tags {
+  margin-top: 26px;
+  padding-top: 12px;
+  border-top: 1px solid #e1e4e8;
+  font-size: 12px;
+}
+
+.article-tags span {
+  margin-right: 10px;
+  color: #777;
+  font-weight: bold;
+}
+
+.article-tags a {
+  margin-right: 8px;
+}
+
+.back-to-top {
+  margin: 20px 0 35px;
+  text-align: center;
+}
+
+@media (max-width: 680px) {
+  .article-index {
+    padding: 14px;
+  }
+
+  .full-article {
+    padding: 22px 0 28px;
+    margin-bottom: 28px;
+  }
+
+  .full-article h1 {
+    font-size: 23px;
+  }
+
+  .article-lead {
+    font-size: 14px;
+  }
+
+  .full-article > p:not(.article-lead) {
+    font-size: 14px;
+  }
+}
+.lead-placeholder {
+  overflow: hidden;
+  position: relative;
+}
+
+.lead-placeholder img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* =========================
+   メッセージ履歴
+========================= */
+
+.mail-direction {
+  display: inline-block;
+  font-size: 10px;
+  padding: 3px 6px;
+  border: 1px solid #ddd;
+  color: #666;
+  background: #fff;
+  margin-right: 5px;
+  min-width: 32px;
+  text-align: center;
+}
+
+.mail-direction.received {
+  color: #426b8a;
+  border-color: #cbdce8;
+  background: #f5f9fc;
+}
+
+.mail-direction.sent {
+  color: #666;
+  border-color: #ddd;
+  background: #f7f7f7;
+}
+
+.mail-type {
+  display: inline-block;
+  color: #888;
+  font-size: 10px;
+  margin-left: 5px;
+}
+
+.mail-item {
+  grid-template-columns: 75px 1fr 100px;
+}
+
+.mail-sender {
+  line-height: 1.7;
+}
+
+.mail-body {
+  overflow-wrap: break-word;
+}
+
+/* ボイスメッセージ */
+
+.voice-message {
+  border: 1px solid #ddd;
+  background: #fafafa;
+  padding: 18px;
+  margin: 15px 0;
+}
+
+.voice-message-title {
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.voice-message-info {
+  font-size: 12px;
+  color: #777;
+  margin-bottom: 15px;
+}
+
+.voice-expired {
+  border: 1px solid #ddd;
+  background: #f3f3f3;
+  padding: 14px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #777;
+}
+
+.voice-expired strong {
+  display: block;
+  color: #555;
+  margin-bottom: 5px;
+}
+
+.voice-duration {
+  font-size: 11px;
+  color: #888;
+  margin-top: 10px;
+}
+
+/* 詳細画面の送受信表示 */
+
+.detail-direction {
+  display: inline-block;
+  font-size: 10px;
+  padding: 3px 7px;
+  margin-bottom: 10px;
+  border: 1px solid #ddd;
+  color: #666;
+}
+
+.detail-direction.received {
+  color: #426b8a;
+  border-color: #cbdce8;
+}
+
+.detail-direction.sent {
+  color: #666;
+}
+
+/* スマートフォン */
+
+@media (max-width: 700px) {
+
+  .mail-item {
+    grid-template-columns: 65px 1fr auto;
+    gap: 8px;
+  }
+
+  .mail-direction {
+    font-size: 9px;
+    min-width: 28px;
+    margin-right: 0;
+  }
+
+}
+
+
+/* メッセージ一覧の文字折り返し修正 */
+
+.mail-item {
+  display: grid;
+  grid-template-columns: 75px minmax(0, 1fr) 100px;
+  align-items: center;
+  width: 100%;
+}
+
+.mail-content {
+  min-width: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.mail-subject {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.mail-date {
+  white-space: nowrap;
+  text-align: right;
+}
+
+.mail-sender {
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+@media (max-width: 700px) {
+  .mail-item {
+    grid-template-columns: 55px minmax(0, 1fr) auto;
+  }
+
+  .mail-subject {
+    font-size: 12px;
+  }
+}

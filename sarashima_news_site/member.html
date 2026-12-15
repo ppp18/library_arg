@@ -1,0 +1,2494 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>マイページ | 全国ニュース</title>
+<link rel="stylesheet" href="modern.css">
+
+<style>
+.member-container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 35px 24px 80px;
+}
+
+.member-heading {
+  border-bottom: 2px solid #222;
+  padding-bottom: 15px;
+  margin-bottom: 25px;
+}
+
+.member-heading h1 {
+  font-size: 27px;
+  margin: 0 0 6px;
+}
+
+.member-heading p {
+  color: #777;
+  font-size: 12px;
+  margin: 0;
+}
+
+.member-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+/* サイドメニュー */
+
+.member-sidebar {
+  border: 1px solid #ddd;
+  background: #fff;
+}
+
+.member-user {
+  padding: 20px 17px;
+  background: #f5f5f5;
+  border-bottom: 1px solid #ddd;
+}
+
+.member-user small {
+  color: #888;
+  font-size: 11px;
+}
+
+.member-user strong {
+  display: block;
+  font-size: 17px;
+  margin-top: 5px;
+}
+
+.member-user span {
+  display: block;
+  font-size: 12px;
+  color: #777;
+  margin-top: 7px;
+}
+
+.member-menu button {
+  width: 100%;
+  display: block;
+  padding: 15px 17px;
+  border: none;
+  border-bottom: 1px solid #eee;
+  background: #fff;
+  text-align: left;
+  font-size: 13px;
+  cursor: pointer;
+  color: #333;
+}
+
+.member-menu button:hover {
+  background: #f7f7f7;
+}
+
+.member-menu button.active {
+  background: #222;
+  color: #fff;
+}
+
+.member-menu button .count {
+  float: right;
+  font-size: 11px;
+}
+
+/* メインコンテンツ */
+
+.member-main {
+  min-width: 0;
+}
+
+.member-section {
+  display: none;
+}
+
+.member-section.active {
+  display: block;
+}
+
+.section-title {
+  font-size: 19px;
+  font-weight: bold;
+  border-bottom: 1px solid #222;
+  padding-bottom: 13px;
+  margin: 0 0 22px;
+}
+
+.section-description {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #777;
+  margin: -10px 0 22px;
+}
+
+/* ダッシュボード */
+
+.welcome-box {
+  background: #f4f4f4;
+  padding: 23px;
+  margin-bottom: 25px;
+}
+
+.welcome-box h2 {
+  font-size: 18px;
+  margin: 0 0 9px;
+}
+
+.welcome-box p {
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0;
+  color: #555;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.dashboard-card {
+  display: block;
+  padding: 20px;
+  border: 1px solid #ddd;
+  background: #fff;
+  color: #222;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.dashboard-card:hover {
+  background: #f8f8f8;
+}
+
+.dashboard-card .card-label {
+  color: #888;
+  font-size: 11px;
+}
+
+.dashboard-card h3 {
+  font-size: 16px;
+  margin: 9px 0;
+}
+
+.dashboard-card p {
+  font-size: 12px;
+  color: #777;
+  margin: 0;
+}
+
+.dashboard-card .number {
+  font-size: 24px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.dashboard-card .number small {
+  font-size: 12px;
+  font-weight: normal;
+}
+
+/* 共通テーブル */
+
+.info-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.info-table th,
+.info-table td {
+  border-bottom: 1px solid #e5e5e5;
+  padding: 15px 12px;
+  text-align: left;
+  line-height: 1.6;
+}
+
+.info-table th {
+  width: 150px;
+  color: #666;
+  font-weight: normal;
+  background: #fafafa;
+}
+
+/* メールボックス */
+
+.mail-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.mail-toolbar span {
+  font-size: 12px;
+  color: #777;
+}
+
+.mail-sort {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: #777;
+}
+
+.mail-sort select {
+  padding: 5px 25px 5px 8px;
+  border: 1px solid #ccc;
+  background: #fff;
+  color: #555;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.mail-list {
+  border-top: 1px solid #ddd;
+}
+
+.mail-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 110px;
+  gap: 5px 12px;
+  align-items: center;
+  position: relative;
+  padding: 16px 12px 16px 20px;
+  border-bottom: 1px solid #ddd;
+  cursor: pointer;
+  background: #fff;
+}
+
+.mail-sender {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  white-space: nowrap;
+  font-size: 12px;
+  color: #555;
+}
+
+.mail-direction {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.mail-direction.received {
+  color: #4779a8;
+}
+
+.mail-direction.sent {
+  color: #888;
+}
+
+.mail-content {
+  display: none;
+}
+
+.mail-subject {
+  display: none;
+}
+
+.mail-meta {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 10px;
+  min-height: 14px;
+  font-size: 10px;
+  color: #888;
+}
+
+.mail-meta-label {
+  display: inline-block;
+  padding: 2px 5px;
+  border: 1px solid #ddd;
+  border-radius: 2px;
+  background: #fafafa;
+}
+
+.mail-meta-label.spam {
+  color: #9a6666;
+  border-color: #e2caca;
+  background: #fffafa;
+}
+
+.mail-meta-label.notice {
+  color: #617b91;
+  border-color: #d5e0e8;
+  background: #f8fbfd;
+}
+
+.mail-sequence {
+  color: #999;
+}
+
+.mail-date {
+  text-align: right;
+  font-size: 11px;
+  color: #888;
+  white-space: nowrap;
+}
+
+.mail-item:hover {
+  background: #f7f7f7;
+}
+
+.mail-item.unread {
+  background: #fbfbfb;
+}
+
+.mail-item.unread .mail-sender,
+.mail-item.unread .mail-subject {
+  font-weight: bold;
+  color: #222;
+}
+
+.mail-item.read .mail-subject {
+  color: #777;
+}
+
+.unread-mark {
+  display: inline-block;
+  flex: 0 0 6px;
+  width: 6px;
+  height: 6px;
+  background: #c44;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+.mail-status {
+  display: inline-block;
+  flex: 0 0 auto;
+  margin-left: 3px;
+  padding: 2px 5px;
+  border: 1px solid #ddd;
+  border-radius: 2px;
+  font-size: 10px;
+  font-weight: normal;
+  line-height: 1.3;
+  color: #888;
+  background: #fff;
+}
+
+.mail-item.unread .mail-status {
+  border-color: #d8a0a0;
+  color: #a34b4b;
+  background: #fffafa;
+}
+
+/* メール本文 */
+
+.mail-detail {
+  display: none;
+}
+
+.mail-detail.active {
+  display: block;
+}
+
+.mail-back {
+  border: none;
+  background: none;
+  color: #555;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 20px;
+}
+
+.mail-back:hover {
+  text-decoration: underline;
+}
+
+.mail-detail-header {
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 18px;
+  margin-bottom: 20px;
+}
+
+.mail-detail-header p {
+  font-size: 12px;
+  color: #777;
+  margin: 5px 0;
+}
+
+.mail-body {
+  font-size: 13px;
+  line-height: 2;
+  white-space: pre-line;
+  min-height: 180px;
+}
+
+.detail-direction {
+  display: inline-block;
+  margin-right: 5px;
+  color: #777;
+}
+
+.voice-message {
+  border: 1px solid #ddd;
+  padding: 20px;
+  max-width: 480px;
+  background: #fafafa;
+}
+
+.voice-message-title {
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.voice-message-info {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 18px;
+}
+
+.voice-expired {
+  border-top: 1px solid #ddd;
+  padding-top: 15px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #777;
+}
+
+.voice-expired strong {
+  display: block;
+  color: #555;
+  margin-bottom: 5px;
+}
+
+.voice-duration {
+  margin-top: 12px;
+  font-size: 11px;
+  color: #999;
+}
+
+/* 設定 */
+
+.setting-note {
+  background: #f5f5f5;
+  padding: 15px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #666;
+  margin-top: 20px;
+}
+
+/* ボタン */
+
+.member-button {
+  display: inline-block;
+  padding: 9px 18px;
+  background: #222;
+  color: #fff;
+  border: 1px solid #222;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.member-button:hover {
+  background: #555;
+}
+
+.member-button.secondary {
+  background: #fff;
+  color: #333;
+  border-color: #ccc;
+}
+
+.member-button.secondary:hover {
+  background: #f5f5f5;
+}
+
+.logout-area {
+  margin-top: 35px;
+  text-align: right;
+}
+
+.member-footer {
+  border-top: 1px solid #ddd;
+  margin-top: 60px;
+  padding: 25px 20px;
+  text-align: center;
+  color: #888;
+  font-size: 11px;
+}
+
+/* スマートフォン */
+
+@media (max-width: 700px) {
+  .member-container {
+    padding: 25px 15px 50px;
+  }
+
+  .member-layout {
+    display: block;
+  }
+
+  .member-sidebar {
+    margin-bottom: 25px;
+  }
+
+  .member-menu {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .member-menu button {
+    border-right: 1px solid #eee;
+    font-size: 12px;
+    padding: 13px 10px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+.mail-item {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 5px 8px;
+  padding: 13px 8px 13px 12px;
+}
+
+.mail-sender {
+  grid-column: 1;
+  grid-row: 1;
+  flex-wrap: wrap;
+  white-space: normal;
+  font-size: 11px;
+}
+
+.mail-date {
+  grid-column: 2;
+  grid-row: 1;
+  font-size: 10px;
+}
+
+.mail-meta {
+  grid-column: 1 / -1;
+}
+
+  .info-table th {
+    width: 105px;
+  }
+
+  .info-table th,
+  .info-table td {
+    padding: 12px 8px;
+    font-size: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ヘッダー -->
+<header class="modern-header">
+  <div class="header-inner">
+    <a class="brand" href="national.html">
+      <span class="brand-mark">NN</span>
+      <span class="brand-name">
+        <span class="brand-ja">全国ニュース</span>
+        <span class="brand-en">National News</span>
+      </span>
+    </a>
+
+    <div class="header-tools">
+      <a href="national.html">トップページ</a>
+    </div>
+  </div>
+</header>
+
+<!-- ナビゲーション -->
+<nav class="modern-nav">
+  <div class="nav-inner">
+    <a href="national.html">総合</a>
+    <a href="category.html?genre=society">社会</a>
+    <a href="category.html?genre=culture">文化</a>
+    <a href="category.html?genre=life">くらし</a>
+    <a href="category.html?genre=technology">テクノロジー</a>
+    <a href="category.html?genre=entertainment">エンタメ</a>
+  </div>
+</nav>
+
+<main class="member-container">
+
+  <div class="member-heading">
+    <h1>マイページ</h1>
+    <p>会員専用ページ</p>
+  </div>
+
+  <div class="member-layout">
+
+    <!-- サイドメニュー -->
+    <aside class="member-sidebar">
+
+      <div class="member-user">
+        <small>WELCOME BACK</small>
+        <strong>ゲスト</strong>
+        <span>会員番号：081086</span>
+      </div>
+
+      <div class="member-menu">
+        <button class="active" data-target="dashboard">
+          マイページ
+        </button>
+
+        <button data-target="profile">
+          会員情報
+        </button>
+
+        <button data-target="mailbox">
+          メールボックス
+          <span class="count" id="unreadCount">0</span>
+        </button>
+
+        <button data-target="notice">
+          お知らせ
+        </button>
+
+        <button data-target="settings">
+          アカウント設定
+        </button>
+      </div>
+    </aside>
+
+    <!-- メイン -->
+    <div class="member-main">
+
+      <!-- ダッシュボード -->
+      <section class="member-section active" id="dashboard">
+
+        <h2 class="section-title">マイページ</h2>
+
+        <div class="welcome-box">
+          <h2>会員ページへようこそ。</h2>
+          <p>
+            全国ニュースをご利用いただきありがとうございます。<br>
+            こちらから会員情報の確認や、メールボックスをご利用いただけます。
+          </p>
+        </div>
+
+        <div class="dashboard-grid">
+
+          <div class="dashboard-card"
+               onclick="showSection('profile')">
+            <div class="card-label">ACCOUNT</div>
+            <h3>会員情報</h3>
+            <p>ご登録内容を確認できます。</p>
+          </div>
+
+          <div class="dashboard-card"
+               onclick="showSection('mailbox')">
+            <div class="card-label">MAILBOX</div>
+            <h3>メールボックス</h3>
+            <p>サイト専用メールを確認できます。</p>
+            <div class="number">
+              <span id="dashboardUnread">0</span>
+              <small>件の未読メール</small>
+            </div>
+          </div>
+
+          <div class="dashboard-card"
+               onclick="showSection('notice')">
+            <div class="card-label">INFORMATION</div>
+            <h3>お知らせ</h3>
+            <p>運営からのお知らせを確認できます。</p>
+          </div>
+
+          <div class="dashboard-card"
+               onclick="showSection('settings')">
+            <div class="card-label">SETTINGS</div>
+            <h3>アカウント設定</h3>
+            <p>アカウントに関する設定を確認できます。</p>
+          </div>
+
+        </div>
+
+        <h2 class="section-title">最近のメール</h2>
+        <div class="mail-list" id="recentMail"></div>
+
+      </section>
+
+      <!-- 会員情報 -->
+      <section class="member-section" id="profile">
+
+        <h2 class="section-title">会員情報</h2>
+
+        <p class="section-description">
+          現在登録されている会員情報です。
+        </p>
+
+        <table class="info-table">
+          <tr>
+            <th>会員番号</th>
+            <td>081086</td>
+          </tr>
+          <tr>
+            <th>氏名</th>
+            <td>会員様</td>
+          </tr>
+          <tr>
+            <th>ログインID</th>
+            <td>081086</td>
+          </tr>
+          <tr>
+            <th>メールアドレス</th>
+            <td>081086@member.national-news.jp</td>
+          </tr>
+          <tr>
+            <th>会員種別</th>
+            <td>一般会員</td>
+          </tr>
+          <tr>
+            <th>登録日</th>
+            <td>2021年10月18日</td>
+          </tr>
+          <tr>
+            <th>会員状態</th>
+            <td>有効</td>
+          </tr>
+        </table>
+
+        <div class="setting-note">
+          ※登録情報の変更をご希望の場合は、会員サポートまでお問い合わせください。
+        </div>
+
+      </section>
+
+      <!-- メールボックス -->
+      <section class="member-section" id="mailbox">
+
+        <h2 class="section-title">メールボックス</h2>
+
+        <p class="section-description">
+          会員間のメッセージや、全国ニュースからのお知らせを確認できます。
+        </p>
+
+        <div id="mailListArea">
+
+          <div class="mail-toolbar">
+            <span>すべてのメッセージ</span>
+
+            <div class="mail-sort">
+              <label for="mailSort">表示順</label>
+              <select id="mailSort">
+                <option value="received">受信順</option>
+                <option value="newest">新着順</option>
+                <option value="oldest">古い順</option>
+              </select>
+            </div>
+
+            <span id="mailTotal">全件</span>
+          </div>
+
+          <div class="mail-list" id="mailList"></div>
+
+        </div>
+
+        <div class="mail-detail" id="mailDetail">
+
+          <button class="mail-back" onclick="backToMailList()">
+            ← メール一覧に戻る
+          </button>
+
+          <div class="mail-detail-header">
+            <p id="detailSender"></p>
+            <p id="detailDate"></p>
+          </div>
+
+          <div class="mail-body" id="detailBody"></div>
+
+        </div>
+
+      </section>
+
+      <!-- お知らせ -->
+      <section class="member-section" id="notice">
+
+        <h2 class="section-title">お知らせ</h2>
+
+        <p class="section-description">
+          全国ニュースからのご案内です。
+        </p>
+
+        <table class="info-table">
+          <tr>
+            <th>2022.10.18</th>
+            <td>全国ニュース会員サービスを開始しました。</td>
+          </tr>
+          <tr>
+            <th>2022.10.18</th>
+            <td>マイページのご利用について</td>
+          </tr>
+        </table>
+
+      </section>
+
+      <!-- アカウント設定 -->
+      <section class="member-section" id="settings">
+
+        <h2 class="section-title">アカウント設定</h2>
+
+        <p class="section-description">
+          アカウントに関する情報を確認できます。
+        </p>
+
+        <table class="info-table">
+          <tr>
+            <th>ログインID</th>
+            <td>081086</td>
+          </tr>
+          <tr>
+            <th>パスワード</th>
+            <td>********</td>
+          </tr>
+          <tr>
+            <th>メール通知</th>
+            <td>受信する</td>
+          </tr>
+        </table>
+
+      </section>
+
+      <div class="logout-area">
+        <button class="member-button secondary"
+                onclick="logout()">
+          ログアウト
+        </button>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer class="member-footer">
+  © National News. All Rights Reserved.
+</footer>
+
+<script>
+
+/* =========================
+   ログイン状態の確認
+========================= */
+
+if (sessionStorage.getItem("nn_logged_in") !== "true") {
+  location.href = "mypage.html";
+}
+
+
+/* =========================
+   メッセージデータ
+   A：961223（受信）
+   B：081086（送信）
+========================= */
+
+const mails = [
+  // 4月：迷惑メール・運営からのお知らせ
+  {
+    direction: "received",
+    senderId: "4ughek",
+    sender: "会員 4ughek",
+    category: "spam",
+    date: "2022/04/12",
+    body: `【重要】☆当★選☆通★知☆
+★祝！★ご当選おめでとうございます！！
+提携銀行に普通口座をお持ちの方を対象に無料エントリーキャンペーンとしてご登録いただいたメールアドレス 宛にお一人様につき二口のナンバーを無料配布させて頂きました！
+【あなたの番号】
+17452369
+69856231
+【当選金額】$1,200,000
+（日本円換算：195,853,600円）
+ ※詳細は当選ページよりご確認ください。
+
+ここをクリック👇
+http://`
+  },
+  {
+    direction: "received",
+    senderId: "872Lm6",
+    sender: "会員 872Lm6",
+    category: "spam",
+    date: "2022/04/18",
+    body: `まず、贈与税の心配はありません。こちらで免税措置を取ります。 ちゃんと説明します。 私はただの主婦です。 しかし、夫の将来の収入にはあまり期待できず、当時テレビで見たアフィリエイトを始めたのですが、最初は変な契約であまり良くならなかったのですが、今はコツをつかんで月700万円稼いでいます。 しかし、問題は税金が一気に上がったことです。半数以上が徴収されています。 しかし、収入の30%を占めている、あなたが年間190万円、3200万円を落とせば、税金は大幅に下がります。受け取っていただければ、月190万円になります。 まずは昨年の3割に当たる3200万円をお渡しします。`
+  },
+  {
+    direction: "received",
+    senderId: "kj5674",
+    sender: "会員 kj5674",
+    category: "spam",
+    date: "2022/04/20",
+    body: `残念ながら、あなたのAmazonアカウントを更新できませんでした。
+これは、カードが期限切れになったか、請求先住所が変更されたかなど、さまざまな理由で発生する可能性があります。
+アカウント情報の一部が誤っている故に、お客様のアカウントを維持するためにはAmazon情報を確認する必要があります。
+今すぐアカウントを確認できます。
+
+Amazon ログイン
+
+なお、24時間以内にご確認いただけない場合、誠に遺憾ながら、アカウントをロックさせていただくことを警告いたします。
+パスワードを変更した覚えがない場合は、至急下記までお電話ください。`
+  },
+  {
+    direction: "received",
+    senderId: "運営",
+    senderLabel: "ナショナルニュース運営",
+    sender: "ナショナルニュース運営",
+    category: "notice",
+    date: "2022/04/30",
+    body: `いつもナショナルニュースをご愛顧いただき、
+誠にありがとうございます。
+
+もうすぐ苅田様のお誕生日ですね。
+
+ナショナルニュースも一緒にお祝いさせていただきたく、日頃の感謝の気持ちを込めて、ささやかながらバースデイ特典を
+ご用意させていただきます♪お楽しみに！`
+  },
+  // 5月
+  {
+    direction: "sent",
+    date: "2022/05/10",
+    body: `勘違いでしたら大変申し訳ないのですが、以前更嶋中学校に通われていませんでしたか。`
+  },
+  {
+    direction: "received",
+    date: "2022/05/14",
+    body: `既に、他社の保険に加入済みなので結構です。
+一生涯上らない保険料は、虚構です。`
+  },
+  {
+    direction: "sent",
+    date: "2022/05/15",
+    body: `ご返信ありがとうございます。
+人違いでしたら恥ずかしいので名前は伏せますが、更嶋中に通っていたものです。
+なにかエピソードを出せれば良かったのですが、生憎記憶力に自信がないので当時の担任の山片先生がアルコールランプを使ってタバコを吸っていたことくらいしか挙げられません。`
+  },
+  {
+    direction: "received",
+    date: "2022/05/16",
+    body: `同窓会のお誘いでしたら結構です。
+成人式の2次会で行ったカラオケで、皆がORANGE RANGEやJulietで盛り上がるなか、千の風になってを歌って出禁になったので。`
+  },
+  {
+    direction: "sent",
+    date: "2022/05/16",
+    body: `やっぱり鮎坂さんですよね。`
+  },
+  {
+    direction: "received",
+    date: "2022/05/17",
+    body: `どなたでしょうか。`
+  },
+  {
+    direction: "sent",
+    date: "2022/05/17",
+    body: `申し遅れました。
+覚えていないとは思いますが、苅田と申します。鮎坂さんとは同じクラスでした。`
+  },
+  {
+    direction: "received",
+    date: "2022/05/18",
+    body: `ご連絡ありがとうございます。
+苅田さん、覚えていますよ。飼育委員でしたよね。
+お久しぶりです。`
+  },
+  {
+    direction: "sent",
+    date: "2022/05/18",
+    body: `本当にお久しぶりです。覚えていてくれて嬉しいです。
+ネットニュースのコメント欄を見て、ご連絡しました。この文章は間違いなく鮎坂さんだって、確信がありました。
+学生時代の印象だと、いつも小説を読んでいてネットとかのアフィリエイトには唾を吐きそうな印象だったので、少し意外でした。`
+  },
+  {
+    direction: "received",
+    date: "2022/05/18",
+    body: `中学生のわたしって、そのように見えていたのですね。清楚キャラだったのでしょうか。
+
+ネットニュースは普通に読みます。
+「さすが演技派！？清純派女優の略奪婚！」とか、「あのアイドルも！港区クラブで暴かれる本性！！」とか見てます。
+木曜には、出社前に文春も買います。
+人って変わるものですよ。母もよく、妹の名前でわたしを呼びます。
+
+苅田さんは最近どうですか。普段は何をして過ごしているのですか。`
+  },
+  {
+    direction: "sent",
+    date: "2022/05/18",
+    body: `私は、ウォーターサーバーの営業をしています。なかなか業績が伸びず、賞与給と呼ばれる歩合制のお給料が乏しいので、スーパーで腐りかけのキャベツやきのこを8割引で買っています。おかげで腸活ばかりが捗っています。
+なにか良いレシピがあれば、教えてもらえるとありがたいです。
+
+鮎坂さんはお仕事など、何をされているのでしょうか。`
+  },
+  {
+    direction: "received",
+    date: "2022/05/18",
+    body: `ウォーターサーバーというと、商業施設で出張販売されているイメージです。いかにも丁寧な生活をされていそうな女性が、試飲のコップを配っていました。需要は高そうですけど、難しいものですね。無理せず、と言ってもそうはいかないのでしょうけど、ご自愛ください。
+
+わたしの方は、コールセンターに勤務しています。家電修理の受付を担当していますが、想像に違わず、クレームも多いです。
+この前は、掃除機が突然動かなくなったと言われ、詳しく話を聞いたら、風呂場で使ったそうです。いわゆる水没ですよね。感電が起きて、夕方のニュースにならなかっただけ、幸いだと思っています。
+
+レシピについて。キャベツときのこでしたら、ちゃんちゃん風にするのが、簡単で良いと思います。フライパンで食材を焼いて、味噌、しょうゆ、砂糖、酒を混ぜたタレをかけると美味しいですよ。ぜひ。`
+  },
+  {
+    direction: "sent",
+    date: "2022/05/23",
+    body: `中国の犬みたいな名前の料理、美味しかったです。気を抜くと、もやしきのこキャベツきのこキャベツキャベツきのこ、みたいな1週間になるのでとても助かりました。
+鮎坂さんは普段から料理をされるのですか。
+中学の調理実習で、卵焼きを黒焦げにしていたのは覚えています。`
+  },
+  {
+    direction: "received",
+    date: "2022/05/23",
+    body: `早速作ってくれたようで、ありがとうございます。北海道旅行で食べたちゃんちゃん焼きが美味しくて、わたしも冷蔵庫の余り物でよく再現しています。
+
+調理実習、懐かしいですね。黒焦げを一人で食べて、ちゃんと午後にお腹を壊したのを覚えています。
+今は人並みにはできるんじゃないかと自負しています。カオマンガイとかナシゴレンとか作れますよ。`
+  },
+  {
+    direction: "sent",
+    date: "2022/05/24",
+    body: `随分とアジアの風を感じるラインナップですね。私もパッタイが好きなので、気が合いますね。
+自分では作れないので、不定期開催される社内飲み会に参加した時には、メニューから血眼でパッタイを探します。まあ大抵ないのですが。
+先日、珍しくパッタイを見つけたと思って注文したら、切り干し大根でした。
+
+恐らく次回あたり、幹事の役が回ってくるので、タイ料理屋を捩じ込めないか計画を立てています。`
+  },
+  {
+    direction: "received",
+    date: "2022/05/24",
+    body: `アジアンフード美味しいですよね。いつかは現地の屋台で食べたいと思っています。
+
+飲み会といえば、わたしも冷奴を頼んで上司にブチギレられた経験があります。
+お前センスねえな。だから仕事捌けないんだよ、友達いねえだろって恵比寿の串焼き屋で詰められました。
+ここの冷奴が滅多に手に入らない豆腐だとか、メニューに「名物！これを食べなきゃモグリ！！」と書かれたページがあるとか、知る由もなかったのでしょう。
+結局、その上司は一口も冷奴を食べず、飲み潰れて、タクシー乗り場で盛大に吐きました。
+翌日には何も覚えていませんでしたけどね。
+
+飲み会って面倒ごとばかりですけど、気を使ったら負けです。捩じ込みましょう。パッタイ食べましょう。無事苅田さんがパッタイを食べられるよう祈っています。`
+  },
+  {
+    direction: "sent",
+    date: "2022/05/25",
+    body: `ありがとうございます。そう言っていただけて勇気が出ました。
+居酒屋で食べる冷奴の美味しさが分からないなんて、薄い人生ですね。そういう方は、一生希釈されたアルコールで満足してればいいんです。
+
+改めて、飲み会の話題をすると新鮮です。
+当たり前ですけど、鮎坂さんもお酒を飲んでいるのですね。私の中では、制服姿のあなたがビールジョッキを持っています。`
+  },
+  {
+    direction: "received",
+    date: "2022/05/26",
+    body: `なんだか照れますね。
+見た目の話でいえば、中学から身長が2センチ伸びました。苦手な牛乳を飲んだ成果です。
+
+先日コンビニに行ったとき、レジで印刷方法を尋ねようと思ったら、ああ面接の子ね、ちょっとそこで待ってて、と言われました。コンビニバイトを始めそうな顔をしていたのだと思います。
+苅田さんの中のわたしは、コンビニで働いていそうですか。もしそうなら、今も想像と違わない姿をしています。`
+  },
+  {
+    direction: "sent",
+    date: "2022/05/27",
+    body: `あれから、あらゆるコンビニの制服を当てはめてみたのですが、どれも似合いません。
+かろうじてローソンなら、という感じです。
+でもそれって、ストライプシャツが似合うかの問題で、コンビニで働いているかは関係ないですよね。
+とはいえ、私の中の鮎坂さんはストライプシャツが似合います。参考までに。`
+  },
+  {
+    direction: "received",
+    date: "2022/05/27",
+    body: `初デートで、ボーダーが似合うねと言われたことはあります。とても緊張していたので、恐れ入りますとしか返せませんでした。
+ボーダーに恐れ入っている女として認識されるのは、本来の人間性とかけ離れているので訂正したかったのですが、なかなか機会がないまま別れてしまいました。
+ストライプとボーダーが似合う姿で想像していただければ。`
+  },
+  {
+    direction: "sent",
+    date: "2022/05/28",
+    body: `鮎坂さんのメールを読んでいて思ったのですが、ストライプを着る人のことをストライパーとした時、ボーダーを着る人はボーダーになるのでしょうか。いつもボーダーを着ている人がドットを身につけていた時、今日はボーダーじゃないんだねと声をかけたら、いや根はボーダーだからボーダーじゃないわけじゃないけど、となりませんか。
+
+それと、お忙しいとは思うのですが、近々お会いできませんか。直接会って話したいこともたくさんあるのです。
+鮎坂さんが初デートでボーダーを着るほどの強者ボーダーなのであれば、私は無地の服を着て行きます。ボーダー被りは心配しないでください。`
+  },
+  {
+    direction: "received",
+    date: "2022/05/29",
+    body: `恐らく苅田さんが思うほど、ボーダーではないと思います。クローゼットの中を見てみたのですが、ボーダーは3着しかありませんでした。期待させてしまって、ごめんなさい。
+
+重ねて、しばらくは2人きりでお会いできそうにありません。ごめんなさい。
+実は昨年婚約しまして、今度披露宴を行います。今はメッセージカードだったり、スライドショーの編集だったりに追われていて、時間が作れないのです。
+また、遅くなってしまったのですが、よろしければ披露宴に来ていただけませんか。そこまで大々的なものではないのですが、会場の方には連絡をして、今からでも席を増やせるとのことなので。
+予定が合いましたら、よろしくお願いします。`
+  },
+  {
+    direction: "received",
+    date: "2022/05/30",
+    body: `お誕生日おめでとう。`
+  },
+  {
+    direction: "sent",
+    date: "2022/05/31",
+    body: `まずは、婚約おめでとうございます。
+鮎坂さんが素敵な人と結ばれて嬉しいです。
+招待もしていただいてありがとうございます。
+もちろん参加させてください。
+
+今日の帰り、ブライダルショップに入っていくカップルを見かけました。これからドレスを選ぶであろう彼らに、勝手にあなたとあなたのパートナーを重ねてしまいました。
+なんだか微笑ましかったです。
+間違いなくマイナスイオンが出ていました。
+
+鮎坂さんの幸せに満ちた披露宴になりますように。
+マイナスイオンをたくさん浴びに行きますね。`
+  },
+
+  // 6月
+  {
+    direction: "received",
+    date: "2022/06/01",
+    body: `お忙しいなか予定を合わせてくださり、ありがとうございます。
+マイナスイオンを出す練習もしておきます。
+一応、会場内にプラズマクラスターも焚いておきますね。お楽しみに。`
+  },
+  {
+    direction: "sent",
+    date: "2022/06/15",
+    body: `突然失礼します。
+今日、仕事から帰って、ぼーっとテレビを見ていたら、芸能人が本気の腹踊りをしていました。本人曰く、現在減量中で十分な脂肪が腹に蓄えられていないため、中途半端に終わっていました。この俳優、最近ドラマに出ていた気がするのですが、どうしても思い出せず。
+心当たりありましたら、教えていただければと思います。`
+  },
+  {
+    direction: "sent",
+    date: "2022/06/15",
+    body: `「畜生どもの恋」に出ていた俳優でした。
+さっき、湯船に浸かって考えていたらピンときました。
+ありがとうございます。`
+  },
+  {
+    direction: "received",
+    date: "2022/06/24",
+    body: `すみません、全然ピンとこないです。
+思い出せたのは喜ばしいのですが、知らないドラマに出演した知らない俳優の中途半端な腹踊りの話をどのように受け止めれば良いのでしょうか。今日のお昼、どう返すべきなのか考えていたら、鯖缶と間違えてキャットフードを買ってしまいました。意外と美味しかったです。新発見。
+
+それと、披露宴は中止になりました。
+予定を空けてくださったのに、申し訳ありません。当日お渡しする予定だった引き出物は郵送させていただきます。お手数おかけします。`
+  },
+  {
+    direction: "sent",
+    date: "2022/06/25",
+    body: `腹踊りをしていた俳優の名前は私も分からないのですが、「畜生どもの恋」の打ち上げでべろべろに酔っ払って深夜2時に近所の公園でロンダートしていた、あの人です。つい最近、ネットで取り上げられていました。`
+  },
+  {
+    direction: "received",
+    date: "2022/06/25",
+    body: `あー、"真夜中の躍動！"の見出しの方ですよね。週刊誌で見たことあります。写真も見ましたが、彼は腹踊り顔ではないですよね。渋い顔をしてらっしゃるので、どちらかと言うとドジョウ掬いとかの方が合ってる気がします。
+あの日のキャットフードが報われました。ありがとうございます。`
+  },
+
+  // 7月
+  {
+    direction: "sent",
+    date: "2022/07/02",
+    body: `ごめんなさい。お聞きするか迷ったのですが、披露宴の中止はなにか理由があってのことでしょうか。とりあえず台風が理由ではないことは、木原さんとそらジローから確認済みです。
+お答えしたくなければ、好きなティッシュブランドを教えてください。`
+  },
+  {
+    direction: "received",
+    date: "2022/07/03",
+    body: `そうですよね。理由も言わずに一方的に断ってしまって申し訳なかったです。お話しするのも恥ずかしいのですが、相手の方に逃げられてしまったのです。
+というのも、メッセージカードに使用するシーリングスタンプを買いに出掛けたまま、帰ってきませんでした。家を出る前、やけに荷物が多かった彼に、そんなに買わなくても足りるよと声を掛けました。すると、映えるからとインスタの写真を見せられました。彼がインスタグラムをしていることも、そのアイコンが違法アップロード動画の端にいるガビガビのドラえもんなことも、そこで初めて知りました。でも、特に疑問を持ちませんでした。
+2人でまとめていた預金口座の通帳とキャッシュカードは消えていて、婚約届もゼクシィの間に挟まったままでした。
+
+すみません。ダーウィンが来た!の再放送が始まったので、続きは後で送ります。`
+  },
+  {
+    direction: "received",
+    date: "2022/07/03",
+    body: `モリゾーとキッコロの血縁関係がないことはご存知ですか。あくまで「森のおじいちゃん」と「森の孫」で、間に森が挟まります。血縁ではない以上、この森は、異なる森のことを指していると考えられますが、「森」にフォーカスを当てたとき、森同士が血縁である可能性は0ではありません。つまり、直系ではなくても、血縁関係自体は否定できませんよね。
+
+先ほどの続きです。
+そもそも、彼との出会いはコールセンターで受けた電話でした。
+あの、髭剃りの電源が入らないんです。今日大事な取引先との打ち合わせがあって、どうしても髭を剃らなきゃいけないんです。僕は絶望的に髭が似合いません。助けてください。
+これが彼との最初の会話です。
+最終的に髭剃りは直らないまま、カミソリで髭を剃ってことなきを得ました。
+後日同僚から、電話口でわたしを呼び出していると言われ、肝が冷えました。また顔も見えない相手から怒鳴られるのではないかと受話器を取ったら、結婚しましょうと言われたのです。あなたのおかげで大きな契約を取れた、命の恩人だと。その日の夜、関内のガストで初めて彼と会いました。確かに、髭が似合わなそうなあどけなさの残る顔立ちで、ドリンクバー頼みますかと尋ねたら、結婚しませんかと返されました。そこからはとんとん拍子で、今に至ります。
+なぜ疑わなかったのかと問われれば、彼を好きではなかったからなのかと思います。
+誰でも良かったのです。もたれかかれる誰かを探していて、都合よく彼がいました。きっと彼も被害者です。
+
+キャンセル費用などは、自分のお金で賄えています。いつかの海外旅行に溜めていた貯金に助けられました。ご心配なく。`
+  },
+  {
+    direction: "sent",
+    date: "2022/07/03",
+    body: `分かっていると思いますが、典型的な結婚詐欺です。警察には届けましたか。お相手とのメッセージのやり取りは残していますか。相手の身分証がなくても、アプリの履歴やSNSのアカウントから特定して訴えることができます。
+彼は加害者で、あなたは被害者です。
+ご家族には相談しましたか。頼れる人は1人でも多い方が良いです。
+
+モリゾーとキッコロに関しては、ビジネスパートナーのような関係性を結んでいる気がするので、プライベートの交流はなさそうというのが私の見解です。`
+  },
+  {
+    direction: "received",
+    date: "2022/07/06",
+    body: `彼を訴えるつもりはありません。
+メッセージの履歴も、インスタグラムのアカウントも全て消えていました。専門の業者に依頼すれば復元も捜索も可能でしょうが、そこまでする気力はありません。金銭的にも厳しいですしね。
+
+諸々の手続きやお詫びの連絡が終わり次第、わたしも働き詰めの毎日に戻ります。副業も始めようかと検討中です。
+なので、しばらくはお会いできそうないにないです。ごめんなさい。
+色々ご心配もおかけしているみたいで、申し訳ないです。`
+  },
+  {
+    direction: "sent",
+    date: "2022/07/07",
+    body: `泣き寝入りするの良くないです。被害者は鮎坂さんだけではないかもしれませんし、これから同じ手口で他の方を騙すかもしれません。あなただけの問題ではありません。
+きちんと届けましょう。不安ならわたしが付き添います。`
+  },
+  {
+    direction: "received",
+    date: "2022/07/07",
+    body: `わたしの問題です。わがままですけど、そうさせてください。大事にしたくはありません。`
+  },
+  {
+    direction: "sent",
+    date: "2022/07/11",
+    body: `鮎坂さん、やっぱり会えませんか。
+私は昼でも夜でも、モーニングでもいつでも大丈夫です。
+会って、美味しいもの食べましょう。
+なにが好きですか。お店探します。`
+  },
+  {
+    direction: "received",
+    date: "2022/07/11",
+    body: `お誘いいただいてありがとうございます。
+でも、遠慮しておきます。お互い忙しいと思いますし、またにしましょう。`
+  },
+  {
+    direction: "sent",
+    date: "2022/07/12",
+    body: `私は全然忙しくないので、気を遣っていただかなくていいですよ。
+食べたいものがなければ、とろろとかどうですか。最近上司に美味しいとろろのお店を教えてもらいました。`
+  },
+  {
+    direction: "received",
+    date: "2022/07/14",
+    body: `ご連絡ありがとうございます。
+とろろ、美味しそうですね。ただ、わたしはとろろアレルギーでして、食べると必ずお腹を壊すので、遠慮しておきますね。ぜひ、上司の方と行かれてください。レポを楽しみにしておきます。`
+  },
+  {
+    direction: "sent",
+    date: "2022/07/14",
+    body: `アレルギーをお持ちだったのですね。それは申し訳なかったです。けれど私もその上司と特別仲が良いわけではないので、レポは難しそうです。この前、給湯室で痰を吐いているのを見てしまい、そこからなんとなく気まずくなっています。
+そしたらイタリアンとかいかがですか。ちょうどピザの美味しいお店を開拓したばかりなので。耳がもちもちで食べ応えがあります。`
+  },
+  {
+    direction: "received",
+    date: "2022/07/15",
+    body: `ピザも美味しいですよね。
+ただ、お話を聞く限り、ナポリピザのお店かなと思いました。個人的に、耳がほとんどなく、生地全体が薄く作られているミラノピザの方が好きなので、遠慮させていただきます。
+もちろんナポリピザが美味しいことは存じていますが、以前、友人とピザの食べ放題に行ったときに、延々に耳を食べる担当をさせられたことがあり、苦手意識があるのです。申し訳ないです。`
+  },
+  {
+    direction: "sent",
+    date: "2022/07/16",
+    body: `それは失礼しました。
+ではアジアン料理はどうでしょう。先日、家でカオマンガイなどを作られるというお話をされていたので、ぜひお店でも食べてみませんか。自分で作るときの参考になるかもしれませんし。`
+  },
+  {
+    direction: "received",
+    date: "2022/07/17",
+    body: `苅田さんも、パッタイがお好きとおっしゃっていましたね。
+確かに、最近もトムヤムクンを作りました。そのトムヤムクンがやけに生臭くて、不思議に思っていたらエビの背わたを取っている最中に手を切って、血液が混入していたみたいです。香辛料で色がついていたので、目視で気が付きませんでした。なので、今はあまりアジアン料理を食べたいと思えない状況でして。
+それと、お誘いいただけるのは嬉しいのですが、本当に大丈夫です。苅田さんが思っているほど、弱っていませんよ。元気です。`
+  },
+  {
+    direction: "sent",
+    date: "2022/07/19",
+    body: `分かりました。
+では関内のガストにしましょう。今度の日曜日、15時に待ってます。`
+  },
+  {
+    direction: "received",
+    date: "2022/07/20",
+    body: `ごめんなさい。ちょうど日曜日に、用事があるので、伺えそうにないです。また今度お願いします。`
+  },
+  {
+    direction: "sent",
+    date: "2022/07/24",
+    body: `駅に着きました。これからお店向かいます。`
+  },
+  {
+    direction: "sent",
+    date: "2022/07/24",
+    body: `間違って駅の東方面に出てしまったので、少し遅れます。`
+  },
+  {
+    direction: "sent",
+    date: "2022/07/24",
+    body: `ガスト、着きました。グーグルマップで現在地の矢印ををぐるぐるしていたので時間がかかってしまいました。まだ来ていないですよね。
+奥のテーブル席にいます。`
+  },
+  {
+    direction: "sent",
+    date: "2022/07/24",
+    body: `入り口から見えずらいので、先に連絡してもらえるといいかもです。`
+  },
+  {
+    direction: "sent",
+    date: "2022/07/24",
+    body: `ドリンクバー頼みました。鮎坂さんのも頼みましたよ。`
+  },
+  {
+    direction: "sent",
+    date: "2022/07/24",
+    body: `紅茶花伝はなかったです。
+ドリンクバーの横にあるフローズンドリンクを飲んでみてます。メロン味です。`
+  },
+  {
+    direction: "sent",
+    date: "2022/07/24",
+    body: `隣の席の男性がマルチの勧誘を行っています。`
+  },
+  {
+    direction: "sent",
+    date: "2022/07/24",
+    body: `お相手が大分話に乗せられています。危ういです。`
+  },
+  {
+    direction: "sent",
+    date: "2022/07/24",
+    body: `店内の人が増えてきたので、席の移動を頼まれそうです。移動したらまた連絡します。`
+  },
+  {
+    direction: "sent",
+    date: "2022/07/24",
+    body: `先ほど、席を移動してお手洗い近くの2人席に案内されました。
+それと、移動する際にメロンソーダを隣の男性にこぼしてしまいました。机の書類と服が緑になってしまい、謝ってクリーニング代を渡したら、契約書もそのままに出て行ってしまいました。
+お相手の女性も、すみませんとだけ言ってお店を出て行きました。とりあえず机の書類だけ回収してきました。`
+  },
+  {
+    direction: "sent",
+    date: "2022/07/24",
+    body: `メロンソーダ乾かし中です。`
+  },
+  {
+    direction: "sent",
+    date: "2022/07/24",
+    body: `店員さんがタオルを持ってきてくれました。床の掃除までさせてしまって申し訳ないです。`
+  },
+  {
+    direction: "sent",
+    date: "2022/07/24",
+    body: `ちょっと乾いてきました。
+不労所得のための投資セミナーについて書かれています。不労所得に興味はあります。`
+  },
+  {
+    direction: "sent",
+    date: "2022/07/24",
+    body: `投資ってどうなんですかね。
+私は桃鉄でしか投資を経験していないので、いつかボンビーに全てを奪われるのではと怯えていますが考えすぎでしょうか。`
+  },
+  {
+    direction: "sent",
+    date: "2022/07/24",
+    body: `そろそろ来られそうですか。
+実はさっきサンデーを頼んでしまいました。サンデーとパフェの違いってなんでしょうね。`
+  },
+  {
+    direction: "received",
+    date: "2022/07/24",
+    body: `ごめんなさい。今、メールに気が付きました。今日は伺えそうにないです。遅くなってしまって、すみません。`
+  },
+  {
+    direction: "sent",
+    date: "2022/07/24",
+    body: `了解しました。不労所得啓蒙セミナーの資料も見せたかったのですが、また今度にします。
+マヨコーンピザを注文したので、もし興味があれば連絡してください。`
+  },
+
+  // 8月
+  {
+    direction: "received",
+    date: "2022/08/01",
+    body: `先日は、せっかく誘っていただいたのに、お会いできずごめんなさい。
+実はその日、会社の創業祝いで立食パーティーがあったのです。初めて、ちょっとしたパーティーに着て行く服を着ました。
+期待はしていなかったのですが、オードブルにあった、生ハムと梨のピンチョスが思いの外美味しかったです。
+特に話す人もいなかったので1人でピンチョスを食べていたら、なかなか会うことのない上司に話しかけられ、ピンチョスの串を持ったまま、中間管理職の苦労を聞かされました。へー、あ、そんなことまでされてるんですね、うわー、大変そうですねと相槌を打ちながら、ピンチョスの串でウルバリン状態の自分の右手に笑ってしまいそうでした。
+後日、なんとなく小腹が空いていた時に、家でピンチョスをやってみましたが、爪楊枝を使ったからか、あまり美味しくありませんでした。やっぱりウルバリンの串でやらないとダメみたいです。
+でも、苅田さんが思うほど落ち込んではないと思います。元気です。`
+  },
+  {
+    direction: "sent",
+    date: "2022/08/03",
+    body: `今度はピンチョスの美味しいお店を探しますね。
+ピンチョスの他に食べたいものはありますか。`
+  },
+  {
+    direction: "received",
+    date: "2022/08/05",
+    body: `帰り道にマカロンが落ちていました。立派なフランボワーズマカロンだったので、少し嬉しくなりました。
+後輩にその話をしたら、いつも下向いてますもんねと言われてしまいました。
+元気です。`
+  },
+  {
+    direction: "sent",
+    date: "2022/08/06",
+    body: `ピンチョスとマカロンの美味しいお店にしましょう。`
+  },
+  {
+    direction: "received",
+    date: "2022/08/07",
+    body: `うちの商品で、「ウシノコトダマ」という空気清浄機があります。先日それに関する問い合わせがありました。どれだけフィルターを掃除しても"フィルターお掃除"マークが点いたままだという内容のものでした。
+わたしはいつものようにマニュアルの言葉をなぞって対応をして、再起動はしましたか。コンセントは差し直しましたか。フィルターはしっかりとハマっていますか。フィルターをはめる側は汚れていませんか、と聞いていきました。
+ひとつずつ試していっても、ランプは点灯したままで、結局、引き取り修理をすることになりました。宅配業者の手配も行いました。
+数日が経って、同じ方からまた電話がありました。引き取り、やっぱりいいですと言われました。電気代が気になってただけで、本当はあまり気にしていなかったと。帰ってきたときにランプが点いていると暗い部屋でも安心するんです。ここまでしてもらって申し訳ないけど、と謝られました。上司からはオペレーションミスだと、説教を受けましたが、そういえばわたしも、深夜に起きるとゲーミングマウスが虹色に光っていたことを思い出しました。
+賑やかな部屋なので、落ち込む暇もないです。元気です。`
+  },
+  {
+    direction: "sent",
+    date: "2022/08/08",
+    body: `ミラーボールのあるピンチョスとマカロンの美味しいお店ってありますかね。
+ちょっと探してみます。`
+  },
+  {
+    direction: "received",
+    date: "2022/08/08",
+    body: `苅田さん、この世にはミラーボールのあるピンチョスとマカロンの美味しいお店はないと思います。
+わたしは、苅田さんの今日の出来事とかを聞きたいです。お互いの日常のことを話した方が楽しいですよ。元気出ます。`
+  },
+  {
+    direction: "sent",
+    date: "2022/08/10",
+    body: `今日は疲れていたのか、シャンプーボトルにリンスの詰め替えを入れてしまいました。ちなみに、一昨日は歯ブラシに洗顔をつけて歯を磨いていました。
+
+話は変わりますが、鮎坂さんはいつも天気予報は何を見ていますか。私は基本エブリーかスマホのアプリなのですが、あまり信用はしていません。今度、野外での営業があるので、確認したくお聞きしました。`
+  },
+  {
+    direction: "received",
+    date: "2022/08/11",
+    body: `少し前に、実家に帰ることがあったのですが、シャンプーボトルにボディソープが入っていたようで、髪がギシギシになりました。まあ、リンスの隣に置かれたボトルに必ずしもシャンプーが入っているとは限りませんよね。高校のときに習った、シグニファイアという言葉がよみがえりました。
+
+わたしは、基本ネットのお天気情報を見ています。ただ、雨雲レーダーを動かすのが好きなだけだけで、当たるかと言われると微妙なラインです。やはり、そらジローが無難ではないでしょうか。`
+  },
+  {
+    direction: "sent",
+    date: "2022/08/12",
+    body: `そらジロー一強ですか。
+ありがとうございます。ご意見参考にします。`
+  },
+  {
+    direction: "sent",
+    date: "2022/08/21",
+    type: "voice",
+    body: "",
+    duration: "00:00"
+  },
+
+  // 9月
+  {
+    direction: "received",
+    date: "2022/09/01",
+    type: "voice",
+    body: "",
+    duration: "00:00"
+  },
+  {
+    direction: "received",
+    date: "2022/09/12",
+    body: `今日、マカロンの話をした後輩が仕事でミスをしてしまい、上司から激詰めされていました。壁越しでも聞こえるほど激昂していたので、落ち込んでいないかと昼休みに声をかけたところ、カレーパンを食べているので話しかけないでほしいと告げられました。
+食べ終わったタイミングでもう一度声をかけると、人間みんな先輩みたいに繊細じゃないんですよと言われました。将来有望です。`
+  },
+  {
+    direction: "sent",
+    date: "2022/09/13",
+    body: `ご存知か分からないのですが、カレーパンを食べるときにカスをこぼすと運気を逃すという説があるみたいです。とはいえ、なかなか肝座った方ですね。見習っていきたいです。`
+  },
+  {
+    direction: "received",
+    date: "2022/09/27",
+    type: "voice",
+    body: "",
+    duration: "00:00"
+  },
+
+  // 10月
+  {
+    direction: "sent",
+    date: "2022/10/03",
+    type: "voice",
+    body: "",
+    duration: "00:00"
+  },
+  {
+    direction: "received",
+    date: "2022/10/14",
+    body: `わたしたちが中学1年生のとき、タイムカプセル的なものってやりましたっけ。10年後の自分へ、というものです。`
+  },
+  {
+    direction: "sent",
+    date: "2022/10/14",
+    body: `多分やっていないと思います。
+中学1年だと、13歳ですよね。かなり中途半端なタイムカプセルだから覚えていそうですけど。`
+  },
+  {
+    direction: "received",
+    date: "2022/10/15",
+    body: `そうですよね。まあ、13歳のハローワークとかありますから、未来を考え出す年齢の筆頭なのかもしれません。`
+  },
+  {
+    direction: "sent",
+    date: "2022/10/26",
+    body: `今日の帰り道、早足の毛虫がいました。毛虫が時間に追われるなんて世も末です。`
+  },
+  {
+    direction: "received",
+    date: "2022/10/26",
+    body: `その毛虫は瞬足ユーザーなのかもしれません。きっとコーナーで差をつけています。`
+  },
+  {
+    direction: "sent",
+    date: "2022/10/27",
+    body: `コーナーで鳥につままれていました。`
+  },
+
+  // 11月
+  {
+    direction: "received",
+    date: "2022/11/02",
+    body: `毎年のことではありますが、冬になると迷惑電話が増えます。人声寂しくなるみたいです。本屋に行くとトイレに行きたくなる感じなのかもしれません。`
+  },
+  {
+    direction: "sent",
+    date: "2022/11/15",
+    type: "voice",
+    body: "",
+    duration: "00:00"
+  },
+  {
+    direction: "received",
+    date: "2022/11/24",
+    body: `先日のタイムカプセルの件、わたしたちの下の代から始まったそうです。このような、とある世代から突然始まる制度とかって、何がきっかけなのでしょうか。
+高校時代の修学旅行は、例年長崎だったにも関わらず、ひとつ年下の子たちは、台湾に行っていました。その下の子たちは、オーストラリアでした。グラバー邸を見ないなんて、人生損してます。`
+  },
+  {
+    direction: "sent",
+    date: "2022/11/25",
+    body: `13歳の自分が何を考えていたのか、少し気になる気もします。いま思い出してみると、観葉植物に深夜ラジオを聴かせていました。
+ろくなことを書いていなさそうです。`
+  },
+
+  // 12月
+  {
+    direction: "sent",
+    date: "2022/12/01",
+    type: "voice",
+    body: "",
+    duration: "00:00"
+  },
+  {
+    direction: "received",
+    date: "2022/12/07",
+    body: `そういえば、実家が更嶋に戻ったんです。多分、お伝えしてなかったですよね。
+更嶋中もだいぶ年季が入って、この前通ったときには、鯉の池にネットが張られていました。`
+  },
+  {
+    direction: "sent",
+    date: "2022/12/07",
+    body: `初聞です。同じ場所に越してきたわけではないのでしょうけど、地元が一緒だとやっぱり嬉しいです。
+三段池の鯉、懐かしいですね。よくカラスにつつかれていたので、やっと守備体制が整って良かったです。`
+  },
+  {
+    direction: "received",
+    date: "2022/12/12",
+    body: `借りパクってしたことありますか。`
+  },
+  {
+    direction: "sent",
+    date: "2022/12/12",
+    body: `されたことはあります。サルゲッチュの借りパク。確か2だったと思います。`
+  },
+  {
+    direction: "received",
+    date: "2022/12/13",
+    body: `どうやって返してもらいましたか。`
+  },
+  {
+    direction: "sent",
+    date: "2022/12/14",
+    body: `郵送着払いでした。
+クリアしたけど、達成度90%から上がらないんだけど、と手紙が添えられていました。`
+  },
+  {
+    direction: "received",
+    date: "2022/12/14",
+    body: `ありがとうございます。参考にします。`
+  },
+  {
+    direction: "sent",
+    date: "2022/12/15",
+    body: `借りパクのことでしたら、元払いをおすすめします。
+サルゲッチュ2のことでしたら、限定キャラを捕まえないとコンプリートは目指せないのでおすすめしません。`
+  },
+  {
+    direction: "received",
+    date: "2022/12/17",
+    body: `わたしが13歳のときは、多分はらぺこあおむしを読んでいました。羨ましいと思っていました。意外と覚えてるものですね。`
+  },
+  {
+    direction: "sent",
+    date: "2022/12/21",
+    body: `鮎坂さんの仕事納めはいつなんでしょうか。年末はご実家に帰られますか。もしお時間があれば、会いませんか。`
+  },
+  {
+    direction: "received",
+    date: "2022/12/22",
+    body: `今、更嶋に帰っています。母から連絡があって。`
+  },
+  {
+    direction: "sent",
+    date: "2022/12/22",
+    body: `そうなんですね。そういえば、更嶋駅の立ち食い蕎麦屋とキオスクがなくなって、タピオカ屋と箱型カラオケになっていました。`
+  },
+  {
+    direction: "received",
+    date: "2022/12/22",
+    body: `今、タピオカを飲みながら時代を歌っていますよ。`
+  },
+  {
+    direction: "sent",
+    date: "2022/12/22",
+    body: `誤飲に気をつけて。`
+  },
+  {
+    direction: "received",
+    date: "2022/12/22",
+    body: `怒りを鎮めるには6秒数えるとか、購買衝動は1時間置くと冷静になるとか、食欲は30分すれば落ち着くとか、時間が解決するよって結局本人の器次第というか、他人任せですよね。怒りますし買いますし食べますし傷は癒えません。同じクラスに中島みゆきさんがいても、仲良くはなれなそうです。`
+  },
+  {
+    direction: "sent",
+    date: "2022/12/22",
+    body: `6秒数えてください。`
+  },
+  {
+    direction: "received",
+    date: "2022/12/22",
+    body: `元気が出る、明るい話を教えてくれませんか`
+  },
+  {
+    direction: "sent",
+    date: "2022/12/22",
+    body: `ぎりぎりハラスメントですけど、考えるので待っていてください。`
+  },
+  {
+    direction: "sent",
+    date: "2022/12/22",
+    body: `この前、コンビニでsustainableと書かれたTシャツを着た方が、おにぎりを後ろから取っていました。
+じゃあ、お返しに暗い話を教えてください。`
+  },
+  {
+    direction: "received",
+    date: "2022/12/22",
+    body: `この前、ポケットに入れていた手袋を落としました。その手袋は学生の頃から使っていて、気に入っていたものでした。でも、落としたことに気付かなかったのが、なんとなく嬉しくもありました。`
+  },
+  {
+    direction: "sent",
+    date: "2022/12/22",
+    body: `明るい話をありがとう。元気が出ました。
+でも、暗い話も聞かせてほしいです。
+仕事で説教を受けているとき、どうしても真面目な顔ができないので、そういうときに思い出せる話を教えてください。意外と需要はあるんですよ。`
+  },
+  {
+    direction: "received",
+    date: "2022/12/22",
+    body: `最近、本を読めなくなりました。目が滑って、内容が頭に入ってきません。絵本や児童書を読むのでさえ、とてつもない時間がかかります。ただ、なぜかネットニュースや週刊誌のゴシップ記事だけは読めるんです。人の私生活を遠慮なく暴いて、お金儲けをしている記事です。
+今更、文春の記者になれば、案外出世できたのかなと考えたりしています。
+
+注文した、カラスミパスタが来ました。`
+  },
+  {
+    direction: "sent",
+    date: "2022/12/22",
+    body: `カラスミパスタ、美味しいですか。
+食べたことがないので気になります。`
+  },
+  {
+    direction: "received",
+    date: "2022/12/22",
+    body: `カラスミパスタは、グロテスクな見た目の割に、魚介の旨味がしっかりあって美味しいです。結構辛いです。`
+  },
+  {
+    direction: "sent",
+    date: "2022/12/22",
+    body: `それイカスミじゃないですか。
+黒いやつ。`
+  },
+  {
+    direction: "received",
+    date: "2022/12/22",
+    body: `そうでした。イカスミです。お歯黒になる方です。`
+  },
+  {
+    direction: "sent",
+    date: "2022/12/22",
+    body: `鮎坂さん、今外にいらっしゃいますか。
+そちらの方で大雨の予報が出ているので、外出中でしたら早めに帰られてください。`
+  },
+  {
+    direction: "received",
+    date: "2022/12/22",
+    body: `ありがとうございます。悠長にカンノーロを食べていました。スマホしか持っていなかったので、助かりました。`
+  },
+  {
+    direction: "sent",
+    date: "2022/12/22",
+    body: `カンノーロってなんですか。`
+  },
+  {
+    direction: "sent",
+    date: "2022/12/22",
+    body: `気をつけて。`
+  },
+  {
+    direction: "received",
+    date: "2022/12/22",
+    body: `出ました。トイレットペーパーがきれていたので買ってから帰ります。
+苅田さんは、シングル派ですか。ダブル派ですか。`
+  },
+  {
+    direction: "sent",
+    date: "2022/12/22",
+    body: `シングル派です。納豆は小粒派です。`
+  },
+  {
+    direction: "received",
+    date: "2022/12/22",
+    body: `わたしは、ダブルのひきわりです。オムライスはケチャップ派です。`
+  },
+  {
+    direction: "sent",
+    date: "2022/12/22",
+    body: `シングル派、小粒派、デミグラス派、ゴールデンキウイ派です。`
+  },
+  {
+    direction: "received",
+    date: "2022/12/22",
+    body: `ダブルの、ひきわりの、ケチャップの、グリーンキウイの、ショートケーキです。`
+  },
+  {
+    direction: "sent",
+    date: "2022/12/22",
+    body: `シングル派、小粒派、デミグラス派、ゴールデンキウイ派、チョコケーキ派、絹派。`
+  },
+  {
+    direction: "received",
+    date: "2022/12/22",
+    body: `ありがとうございます。もう直ぐ家に着きます。わたしも絹派です。`
+  },
+  {
+    direction: "sent",
+    date: "2022/12/22",
+    body: `一緒ですね。`
+  },
+  {
+    direction: "received",
+    date: "2022/12/22",
+    body: `一緒です。`
+  },
+  {
+    direction: "received",
+    date: "2022/12/22",
+    type: "voice",
+    body: "",
+    duration: "00:00"
+  },
+  {
+    direction: "sent",
+    date: "2022/12/22",
+    body: `はい`
+  },
+  {
+    direction: "sent",
+    date: "2022/12/22",
+    body: `どうしました`
+  },
+  {
+    direction: "sent",
+    date: "2022/12/22",
+    body: `大きな音がしましたけど、お母さまと何かありましたか`
+  },
+  {
+    direction: "sent",
+    date: "2022/12/22",
+    body: `お母さまと神経衰弱して負けたんですか`
+  },
+  {
+    direction: "sent",
+    date: "2022/12/22",
+    body: `大丈夫ですか`
+  },
+  {
+    direction: "received",
+    date: "2022/12/22",
+    body: `大丈夫です。`
+  },
+  {
+    direction: "sent",
+    date: "2022/12/22",
+    body: `何か言われましたか`
+  },
+  {
+    direction: "received",
+    date: "2022/12/22",
+    body: `負けていません。大丈夫です。`
+  },
+  {
+    direction: "sent",
+    date: "2022/12/22",
+    body: `何かあったんですか。`
+  },
+  {
+    direction: "received",
+    date: "2022/12/22",
+    body: `ごめんなさい。大丈夫です。`
+  },
+  {
+    direction: "sent",
+    date: "2022/12/22",
+    body: `今どこにいますか。`
+  },
+  {
+    direction: "received",
+    date: "2022/12/22",
+    body: `駅です。`
+  },
+  {
+    direction: "sent",
+    date: "2022/12/22",
+    body: `大雨警報が出ています。家に戻ってください。
+そらジローが言っているんです。`
+  },
+  {
+    direction: "sent",
+    date: "2022/12/22",
+    type: "voice",
+    body: "",
+    duration: "00:00"
+  },
+  {
+    direction: "sent",
+    date: "2022/12/22",
+    type: "voice",
+    body: "",
+    duration: "00:00"
+  },
+  {
+    direction: "sent",
+    date: "2022/12/22",
+    body: `お願いします。返信してください。`
+  },
+  {
+    direction: "sent",
+    date: "2022/12/22",
+    body: `更嶋にいるんですよね。行きます。`
+  },
+  {
+    direction: "received",
+    date: "2022/12/22",
+    body: `大丈夫です。傘は持っています。
+近所のおじさんも、ねぎが飛び出た袋を持って歩いています。`
+  },
+  {
+    direction: "sent",
+    date: "2022/12/22",
+    body: `その方は特殊な訓練を受けているんです。
+何かあったんですよね。教えてください。`
+  },
+  {
+    direction: "received",
+    date: "2022/12/22",
+    unread: true,
+    body: `家に帰ったら、妹の部屋がぐちゃぐちゃになっていました。クローゼットの服は全て袋に詰められて、棚にあった表彰状やアルバムをシュレッダーにかけていました。母には何を言っても無視されて、無理やりシュレッダーから引き剥がしたら、馬鹿にするなと言われました。あんたは全然違う、ずっと騙して笑ってたんだろ、気持ちが悪い、そう言われました。
+今日実家に帰ったとき、机の上に妹のタイムカプセルの封筒がありました。母はなかを読んだのだと思います。でも、もっと早くこうなるべきだったからいいんです。
+当たり前に世間話ができることや、寝落ちして毛布をかけられることや、早くお風呂入りなと叱られることを嬉しかっただけなのに、勘違いをしていました。あぐらをかいていました。
+まだ、頭が冷え切らないみたいです。`
+  },
+  {
+    direction: "sent",
+    date: "2022/12/22",
+    body: `更嶋駅に着くのにまだかかります。でも絶対行きます。私は鮎坂さんと会いたいです。`
+  },
+  {
+    direction: "received",
+    date: "2022/12/22",
+    body: `今は会えません。`
+  },
+  {
+    direction: "sent",
+    date: "2022/12/22",
+    body: `なぜですか。`
+  },
+  {
+    direction: "sent",
+    date: "2022/12/22",
+    body: `私は仕事の重要書類をシュレッダーにかけたことがあります。テリー伊藤を入れられる大きさの業務用シュレッダーで粉々にしました。それでもテープとのりで復元できました。大丈夫です。`
+  },
+  {
+    direction: "sent",
+    date: "2022/12/22",
+    body: `大丈夫です。信じてください。`
+  },
+  {
+    direction: "received",
+    date: "2022/12/22",
+    body: `苅田さんにお願いがあります。
+明日、ケーキの受け取りをしてほしいです。更嶋駅の東口からすぐの、2階に糖尿病内科が入ったビルのケーキ屋さんです。お金は払っているので、鮎坂と伝えてもらえば、受け取れると思います。毎年予約をしているお店なので、あまり迷惑をかけたくありません。受け取ったら食べてもらって大丈夫です。チョコケーキです。
+お手数おかけしますが、よろしくお願いします。`
+  },
+  {
+    direction: "sent",
+    date: "2022/12/22",
+    body: `だめです。私、ケーキ屋さんと歯医者さんで流れるオルゴールの J-POPが歯軋りするくらい嫌いです。一緒に行きましょう。
+もうすぐ着きます。待ってて。`
+  },
+  {
+    direction: "received",
+    date: "2022/12/22",
+    type: "voice",
+    body: "",
+    duration: "00:00"
+  },
+  {
+    direction: "sent",
+    date: "2022/12/22",
+    type: "voice",
+    body: "",
+    duration: "00:00"
+  },
+  {
+    direction: "received",
+    date: "2022/12/22",
+    body: `ごめんね`
+  },
+  {
+    direction: "sent",
+    date: "2022/12/22",
+    body: `私は鮎坂さんみたいに文章が上手いわけでも、度胸があるわけでも、頭が良いわけでも、優しいわけでもありません。だから、あなたに会いたいというわがままでこのメールを書きます。
+飛ばし飛ばしでも、読んでくれたら嬉しいです。
+
+私が初めて鮎坂さんのことを知ったのは、学校の掲示板でした。
+そこには、毎年学内で行われる作文大会の入選作品が掲示されていました。その作品は、とある絵本への考察が書かれたもので、ファンシーな世界を生きる動物たちの食物連鎖について言及されていました。あまりにも斜めった視点に度肝を抜かれて、こんなふうにものを解釈して、それを言葉にできる子がいるんだとわくわくしました。
+少しして、図書だよりを読んでいた時にあなたを見つけました。あの作文の子だって、すぐに気が付きました。そしてそれが、隣のクラスで、いつも眉間にシワを寄せながら本を読んでいる子だということも分かりました。
+話してみたくて、でも声をかける勇気は出なくて、なんとかあなたのメールアドレスを手に入れました。入手ルートは秘密です。
+文章を書くのは苦手でしたが、なるべく気持ち悪がられないように何度もメールを書き直しました。結局送ったメールはなかなかに気持ち悪がられてしまいましたが、まあいろいろあって、はらぺこあおむしを横で読めるくらいには仲良くなれました。一緒にいる時間が増えて、鮎坂さんのことを知るほど、私が思っていたような人ではないと思いました。あなたから見た日常は、きっと私たちが見ているものより純粋で繊細で面白みに溢れていると思っていました。だって、あんな文章を書けるんだからって、そう思っていました。でもそうではなかったんですよね。
+あなたが転校してから、私は卒業して入学して卒業して入学して卒業して、就職しました。そんなことを繰り返していたらいつの間にか大人になっていました。大人になれば、あなたに相応しい言葉が見つけられるんじゃないかと期待をしていました。けれどやっぱり、そんなことはなかったです。
+ちょっとの段差で躓いても、靴下に穴があいても、シャーペンの芯が折れても、しらすに小さなカニが入っていても、あなたのことを思い出しました。多分私の世界は、中学生のあなたと過ごした頃のままそこにあります。当たり前でしょって顔をして、そこに居座っています。
+ずっと、あなたのことが好きでした。`
+  },
+  {
+    direction: "received",
+    date: "2022/12/22",
+    type: "voice",
+    body: "",
+    duration: "00:00"
+  },
+  {
+    direction: "sent",
+    date: "2022/12/23",
+    unread: true,
+    body: `体調はどうですか。風邪はひいていないですか。今さっき、ケーキの受け取りをしてきました。ケーキ屋さんでは、レッチリを流してくれていたので歯軋りはせずに済みました。店員さんからチョコプレートも見せてもらいました。ばっちりです。
+あと、せっかく勧めていただきましたが、流石に妹さんのお誕生日ケーキを食べるほど食い意地は張っていないので、そのまま冷蔵庫に入れておきました。
+
+先ほど、病院の方からもお母さまの容態が安定したと連絡をいただきました。そのときに鮎坂さんのご家庭の話も教えていただきました。意図がなかったとはいえ、ごめんなさい。
+妹さんが亡くなられてから、お母さまがあなたに妹さんを重ねていたという話で、今回のことも、鮎坂さんを突き飛ばした拍子に頭をぶつけた事故だと聞きました。
+
+私は昨日、びちょぬれで交番にいるあなたを見つけて、本当に心臓が止まるくらい安心しました。安心して、盛大にこけました。そのときの鮎坂さんの表情で中学生の頃を思い出しました。
+私、意外と人って変われないんじゃないかと思うんです。鮎坂さんの大袈裟に心配する姿がそのままで、私は嬉しかったです。本当ですよ。
+あなたは人を頼るのが好きではないと思うけど、今だけは頼ってね。頼られなくてもお節介はするので、私が空回りする前に言ってください。早めに。厳守ですよ。
+事情聴取、夕方には終わると教えてもらいました。私はそれまで駅の裏のファミレスにいようと思います。ドリンクバーの紅茶花伝を飲んでいるので、枯らしてしまう前には来てもらえると嬉しいです。すごく天気が良いよ。待ってます。`
+  },
+  {
+    direction: "received",
+    date: "2022/12/23",
+    body: `はい。`
+  }
+];
+
+
+/* =========================
+   メールの初期設定
+   A：961223（受信）
+   B：081086（送信）
+========================= */
+
+// メールごとに安定したIDを付与する。
+// 同じ日付・送受信方向の中での通し番号を使い、
+// ページを再読み込みしても同じIDになるようにする。
+const mailIdCounters = {};
+
+mails.forEach(mail => {
+  const dateKey = mail.date.replace(/\//g, "");
+  const key = dateKey + "-" + mail.direction;
+  mailIdCounters[key] = (mailIdCounters[key] || 0) + 1;
+
+  const sequence = String(mailIdCounters[key]).padStart(2, "0");
+  mail.id = "mail-" + dateKey + "-" + mail.direction + "-" + sequence;
+
+  if (mail.direction === "received") {
+    mail.sender = mail.sender || ("会員 " + (mail.senderId || "961223"));
+    mail.senderId = mail.senderId || "961223";
+    mail.recipient = "081086";
+  } else {
+    mail.sender = mail.sender || "会員 081086";
+    mail.senderId = mail.senderId || "081086";
+    mail.recipient = "961223";
+  }
+
+  if (!mail.type) {
+    mail.type = "text";
+  }
+
+  if (mail.type === "voice") {
+    mail.expired = true;
+  }
+
+  // 初回表示では全メールを未読として扱う。
+  // 既読状態は、実際に本文を開いたメールだけを保存する。
+  mail.unread = true;
+});
+
+// 日付の古い順。同じ日付のメールは元の記載順を維持する。
+mails.sort((a, b) => {
+  const dateDifference =
+    new Date(a.date.replace(/\//g, "-")) -
+    new Date(b.date.replace(/\//g, "-"));
+
+  if (dateDifference !== 0) return dateDifference;
+  return 0;
+});
+
+// 同じ日付に複数通ある場合、一覧で位置を特定しやすいよう同日内番号を付ける。
+const sameDayTotals = {};
+const sameDayCounters = {};
+mails.forEach(mail => {
+  sameDayTotals[mail.date] = (sameDayTotals[mail.date] || 0) + 1;
+});
+mails.forEach(mail => {
+  sameDayCounters[mail.date] = (sameDayCounters[mail.date] || 0) + 1;
+  mail.sameDayOrder = sameDayCounters[mail.date];
+  mail.sameDayTotal = sameDayTotals[mail.date];
+});
+
+// 既読状態は同じサイト内で保持する。
+const READ_STORAGE_KEY = "nationalNews_081086_read_mail_ids_v3";
+
+function loadReadMailIds() {
+  try {
+    const saved = localStorage.getItem(READ_STORAGE_KEY);
+    return saved ? JSON.parse(saved) : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+let readMailIds = loadReadMailIds();
+
+function saveReadMailIds() {
+  try {
+    localStorage.setItem(
+      READ_STORAGE_KEY,
+      JSON.stringify(readMailIds)
+    );
+  } catch (error) {
+    // localStorageが利用できない環境では、ページ内の状態のみ保持する。
+  }
+}
+
+function isMailUnread(mail) {
+  return !readMailIds.includes(mail.id);
+}
+
+function markMailAsRead(mail) {
+  if (!readMailIds.includes(mail.id)) {
+    readMailIds.push(mail.id);
+    saveReadMailIds();
+  }
+}
+
+/* =========================
+   メニュー切り替え
+========================= */
+
+function clearMailDetailHistoryState() {
+  if (history.state && history.state.mailDetailId) {
+    const nextState = Object.assign({}, history.state);
+    delete nextState.mailDetailId;
+    history.replaceState(nextState, "", location.href);
+  }
+}
+
+function showSection(id) {
+  if (currentMailDetailId) {
+    clearMailDetailHistoryState();
+    backToMailList(false);
+  }
+
+  document.querySelectorAll(".member-section")
+    .forEach(section => section.classList.remove("active"));
+
+  document.querySelectorAll(".member-menu button")
+    .forEach(button => button.classList.remove("active"));
+
+  document.getElementById(id).classList.add("active");
+
+  const activeButton = document.querySelector(
+    '.member-menu button[data-target="' + id + '"]'
+  );
+  if (activeButton) activeButton.classList.add("active");
+
+  if (id === "mailbox") backToMailList(false);
+}
+
+
+/* サイドメニューのクリック */
+
+document.querySelectorAll(".member-menu button")
+  .forEach(button => {
+    button.addEventListener("click", function() {
+      showSection(this.dataset.target);
+    });
+  });
+
+
+/* =========================
+   未読数の更新
+========================= */
+
+function updateUnreadCount() {
+  // 受信・送信を問わず、一覧にある未読メッセージをすべて数える。
+  const count = mails.filter(mail => isMailUnread(mail)).length;
+
+  const unreadElement = document.getElementById("unreadCount");
+  const dashboardElement = document.getElementById("dashboardUnread");
+
+  if (unreadElement) unreadElement.textContent = count;
+  if (dashboardElement) dashboardElement.textContent = count;
+}
+
+
+/* =========================
+   表示用テキスト
+========================= */
+
+function formatMailDate(date) {
+  return date.replace(/\//g, ".");
+}
+
+
+/* =========================
+   メールの表示順
+========================= */
+
+function getSortedMails() {
+  const sortElement = document.getElementById("mailSort");
+  const sortMode = sortElement ? sortElement.value : "oldest";
+  const list = mails.slice();
+
+  if (sortMode === "newest") {
+    return list.reverse();
+  }
+
+  if (sortMode === "received") {
+    // 受信・送信を混在させたまま、記録された時系列順を維持する。
+    return list;
+  }
+
+  // oldest：古い日付から順に表示
+  return list;
+}
+
+
+/* =========================
+   メール一覧の描画
+========================= */
+
+function createMailListItem(mail, fromRecent = false) {
+  const item = document.createElement("div");
+  const unread = isMailUnread(mail);
+  const directionClass =
+    mail.direction === "received" ? "received" : "sent";
+  const accountName = mail.direction === "received"
+    ? (mail.senderLabel || mail.senderId || "送信者")
+    : (mail.recipient || "宛先");
+  const accountText = mail.direction === "received"
+    ? accountName + "から受信しました"
+    : accountName + "へ送信しました";
+
+  item.className = "mail-item " + (unread ? "unread" : "read");
+  if (mail.category) item.classList.add("mail-category-" + mail.category);
+  item.dataset.mailId = mail.id;
+
+  const sender = document.createElement("div");
+  sender.className = "mail-sender";
+
+  if (unread) {
+    const mark = document.createElement("span");
+    mark.className = "unread-mark";
+    mark.setAttribute("aria-label", "未読");
+    sender.appendChild(mark);
+  }
+
+  const direction = document.createElement("span");
+  direction.className = "mail-direction " + directionClass;
+  direction.textContent = accountText;
+  sender.appendChild(direction);
+
+  const status = document.createElement("span");
+  status.className = "mail-status";
+  status.textContent = unread ? "未読" : "既読";
+  sender.appendChild(status);
+
+  const date = document.createElement("div");
+  date.className = "mail-date";
+  date.textContent = formatMailDate(mail.date);
+
+  item.appendChild(sender);
+  item.appendChild(date);
+
+  const meta = document.createElement("div");
+  meta.className = "mail-meta";
+
+  if (mail.category === "spam") {
+    const label = document.createElement("span");
+    label.className = "mail-meta-label spam";
+    label.textContent = "迷惑メール";
+    meta.appendChild(label);
+  } else if (mail.category === "notice") {
+    const label = document.createElement("span");
+    label.className = "mail-meta-label notice";
+    label.textContent = "運営からのお知らせ";
+    meta.appendChild(label);
+  }
+
+  if (mail.sameDayTotal > 1) {
+    const sequence = document.createElement("span");
+    sequence.className = "mail-sequence";
+    sequence.textContent = "同日内 " + mail.sameDayOrder + " / " + mail.sameDayTotal;
+    meta.appendChild(sequence);
+  }
+
+  if (meta.childElementCount > 0) item.appendChild(meta);
+
+  item.addEventListener("click", function() {
+    if (fromRecent) {
+      showSection("mailbox");
+    }
+    openMail(mail.id);
+  });
+
+  return item;
+}
+
+function renderMails() {
+  const mailList = document.getElementById("mailList");
+  if (!mailList) return;
+
+  mailList.innerHTML = "";
+
+  const sortedMails = getSortedMails();
+
+  sortedMails.forEach(mail => {
+    mailList.appendChild(createMailListItem(mail));
+  });
+
+  const totalElement = document.getElementById("mailTotal");
+  if (totalElement) {
+    totalElement.textContent = "全" + mails.length + "件";
+  }
+
+  updateUnreadCount();
+}
+
+
+/* =========================
+   メール本文の表示・ブラウザ履歴
+========================= */
+
+let currentMailDetailId = null;
+
+function openMail(id, fromHistory = false) {
+  const mail = mails.find(item => item.id === id);
+  if (!mail) return;
+
+  if (!fromHistory && currentMailDetailId !== id) {
+    history.pushState(
+      Object.assign({}, history.state || {}, { mailDetailId: id }),
+      "",
+      location.href
+    );
+  }
+  currentMailDetailId = id;
+
+  // 本文を開いた時点で既読にし、localStorageへ保存する。
+  markMailAsRead(mail);
+
+  const directionLabel =
+    mail.direction === "received" ? "受信" : "送信";
+
+  const detailSender =
+    mail.direction === "received"
+      ? "送信者：" + mail.sender
+      : "送信者：" + mail.sender + "　／　宛先：" + mail.recipient;
+
+  const senderElement = document.getElementById("detailSender");
+  const dateElement = document.getElementById("detailDate");
+  const bodyElement = document.getElementById("detailBody");
+
+  if (senderElement) {
+    senderElement.textContent = directionLabel + "　｜　" + detailSender;
+  }
+
+  if (dateElement) {
+    dateElement.textContent = "日付：" + formatMailDate(mail.date);
+  }
+
+  if (bodyElement) {
+    bodyElement.innerHTML = "";
+
+    if (mail.type === "voice") {
+      const voiceBox = document.createElement("div");
+      voiceBox.className = "voice-message";
+
+      const title = document.createElement("div");
+      title.className = "voice-message-title";
+      title.textContent = "♪ ボイスメッセージ";
+
+      const info = document.createElement("div");
+      info.className = "voice-message-info";
+      info.textContent = "音声ファイル　" + (mail.duration || "00:00");
+
+      const expired = document.createElement("div");
+      expired.className = "voice-expired";
+
+      const expiredTitle = document.createElement("strong");
+      expiredTitle.textContent = "この音声メッセージは再生できません。";
+
+      const expiredText = document.createElement("span");
+      expiredText.textContent =
+        "音声データの保存期間が終了したため、再生することができません。";
+
+      expired.appendChild(expiredTitle);
+      expired.appendChild(expiredText);
+
+      const note = document.createElement("div");
+      note.className = "voice-duration";
+      note.textContent = "※メッセージの送受信履歴は保存されています。";
+
+      voiceBox.appendChild(title);
+      voiceBox.appendChild(info);
+      voiceBox.appendChild(expired);
+      voiceBox.appendChild(note);
+      bodyElement.appendChild(voiceBox);
+    } else {
+      // メール本文はHTMLとして解釈せず、原文をそのまま表示する。
+      bodyElement.textContent = mail.body || "";
+    }
+  }
+
+  const listArea = document.getElementById("mailListArea");
+  const detailArea = document.getElementById("mailDetail");
+
+  if (listArea) listArea.style.display = "none";
+  if (detailArea) detailArea.classList.add("active");
+
+  renderMails();
+  renderRecentMail();
+}
+
+
+/* =========================
+   メール一覧に戻る
+========================= */
+
+function backToMailList(useHistory = true) {
+  if (useHistory && currentMailDetailId &&
+      history.state && history.state.mailDetailId === currentMailDetailId) {
+    history.back();
+    return;
+  }
+
+  currentMailDetailId = null;
+  const listArea = document.getElementById("mailListArea");
+  const detailArea = document.getElementById("mailDetail");
+
+  if (listArea) listArea.style.display = "block";
+  if (detailArea) detailArea.classList.remove("active");
+
+  renderMails();
+}
+
+window.addEventListener("popstate", function(event) {
+  const state = event.state || {};
+
+  if (state.mailDetailId) {
+    // 進む操作でメール本文の履歴に戻った場合も同じメールを再表示する。
+    openMail(state.mailDetailId, true);
+    return;
+  }
+
+  if (currentMailDetailId) {
+    backToMailList(false);
+  }
+});
+
+
+/* =========================
+   最近のメール
+========================= */
+
+function renderRecentMail() {
+  const area = document.getElementById("recentMail");
+  if (!area) return;
+
+  area.innerHTML = "";
+
+  // 最近の2通を新しい順で表示する。
+  mails.slice(-2).reverse().forEach(mail => {
+    const item = createMailListItem(mail, true);
+    area.appendChild(item);
+  });
+}
+
+/* =========================
+   ログアウト
+========================= */
+
+function logout() {
+
+  sessionStorage.removeItem("nn_logged_in");
+
+  location.href = "mypage.html";
+
+}
+
+
+/* 初期表示 */
+
+const mailSortElement = document.getElementById("mailSort");
+if (mailSortElement) {
+  mailSortElement.addEventListener("change", renderMails);
+}
+
+renderMails();
+renderRecentMail();
+updateUnreadCount();
+
+</script>
+
+</body>
+</html>
